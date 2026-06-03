@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çözümler — NexFrigo</title>
+  <meta name="description" content="NexFrigo yatırım analizi, yeşil enerji hibrit soğutma ve akıllı depo yazılımı çözümleri.">
+  <link rel="icon" href="nexfrigo-logo.png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand:       #3b82f6;
+      --brand-dark:  #1d4ed8;
+      --brand-light: #60a5fa;
+      --bg:          #08090a;
+      --bg-2:        #0d0e10;
+      --bg-3:        #111316;
+      --border:      #1f2126;
+      --border-soft: #1a1c1f;
+      --text:        #f0f2f5;
+      --text-mute:   #a1a1aa;
+      --text-dim:    #6b7280;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: 'cv11', 'ss01';
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { letter-spacing: -0.02em; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(8,9,10,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+
+    /* HERO */
+    .hero-bg {
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.13) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 30% at 80% 50%, rgba(16,185,129,0.06) 0%, transparent 60%),
+                  var(--bg);
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(59,130,246,0.35); transform: translateY(-2px); }
+
+    /* TABS */
+    .tab-btn { transition: all 0.2s; border-bottom: 2px solid transparent; }
+    .tab-btn.active { color: var(--text); border-color: var(--brand); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* HESAPLAYICI */
+    .calc-input {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 0.65rem 1rem;
+      width: 100%;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.875rem;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    .calc-input:focus { outline: none; border-color: var(--brand); }
+    .result-box {
+      background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(16,185,129,0.05) 100%);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 14px;
+    }
+
+    /* RANGE SLIDER */
+    input[type=range] { -webkit-appearance: none; width: 100%; height: 4px; background: var(--border); border-radius: 4px; cursor: pointer; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; background: var(--brand); border-radius: 50%; border: 2px solid var(--bg); }
+    input[type=range]:focus { outline: none; }
+
+    /* PROGRESS BAR */
+    .progress-track { background: var(--border); border-radius: 99px; height: 6px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand), #10b981); transition: width 0.6s ease; }
+
+    /* GREEN ENERGY */
+    .energy-stat { background: var(--bg-3); border: 1px solid var(--border); border-radius: 12px; }
+
+    /* SOFTWARE */
+    .feature-pill {
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 99px;
+      color: var(--brand-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+    }
+    .coming-soon-badge {
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.25);
+      color: #f59e0b;
+      border-radius: 99px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+    }
+
+    /* CTA BAND */
+    .cta-band {
+      background: linear-gradient(135deg, rgba(29,78,216,0.15) 0%, rgba(59,130,246,0.08) 50%, rgba(8,9,10,0) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* FOOTER */
+    footer { background: var(--bg-2); border-top: 1px solid var(--border); }
+    .footer-link { color: var(--text-mute); font-size: 0.875rem; transition: color 0.2s; }
+    .footer-link:hover { color: var(--text); }
+
+    /* WHATSAPP */
+    .wa-btn {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+      background: #25d366; color: #fff;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+
+    /* SCROLL TOP */
+    #scrollTop {
+      position: fixed; bottom: 5rem; right: 1.5rem; z-index: 998;
+      background: var(--bg-3); border: 1px solid var(--border);
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+      cursor: pointer;
+    }
+    #scrollTop.visible { opacity: 1; pointer-events: auto; }
+
+    /* MOBILE MENU */
+    #mobileMenu { display: none; }
+    #mobileMenu.open { display: block; }
+
+    /* ANIMATE IN */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
+        <img src="nexfrigo-logo.png" alt="NexFrigo" class="h-11 w-auto object-contain">
+        <div class="hidden sm:block leading-tight">
+          <div class="font-extrabold text-xl tracking-tight">
+            <span class="text-[#3b82f6]">NEX</span><span class="text-zinc-100">FRIGO</span>
+          </div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mt-0.5">Industrial Cold Systems</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="index.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+        <a href="hakkimizda.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+        <a href="hizmetler.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+        <a href="cozumler.html" class="text-zinc-100 border-b-2 border-[#3b82f6] pb-0.5" data-tr="Çözümler" data-en="Solutions">Çözümler</a>
+        <a href="projeler.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Projeler" data-en="Projects">Projeler</a>
+        <a href="iletisim.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="İletişim" data-en="Contact">İletişim</a>
+      </div>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleLang()" id="langBtn" class="hidden md:inline-flex text-xs font-bold text-zinc-400 hover:text-zinc-100 border border-zinc-700 hover:border-zinc-500 rounded-md px-2.5 py-1.5 transition">TR</button>
+        <a href="iletisim.html" class="hidden md:inline-flex items-center gap-1.5 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-4 py-2 rounded-lg transition" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+        <!-- Hamburger -->
+        <button onclick="toggleMenu()" class="md:hidden text-zinc-400 hover:text-zinc-100 p-1.5" aria-label="Menü">
+          <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="md:hidden border-t border-zinc-800 bg-[#08090a]">
+    <div class="px-4 py-4 flex flex-col gap-4 text-sm font-medium">
+      <a href="index.html" class="text-zinc-400" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+      <a href="hakkimizda.html" class="text-zinc-400" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+      <a href="hizmetler.html" class="text-zinc-400" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+      <a href="cozumler.html" class="text-zinc-100 font-semibold" data-tr="Çözümler" data-en="Solutions">Çözümler</a>
+      <a href="projeler.html" class="text-zinc-400" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="iletisim.html" class="text-zinc-400" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <div class="flex items-center gap-3 pt-2 border-t border-zinc-800">
+        <button onclick="toggleLang()" id="langBtnMob" class="text-xs font-bold text-zinc-400 border border-zinc-700 rounded-md px-2.5 py-1.5">TR</button>
+        <a href="iletisim.html" class="bg-[#3b82f6] text-white text-sm font-semibold px-4 py-2 rounded-lg" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero-bg pt-20 pb-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-3xl fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-4 block" data-tr="Mühendislik Çözümleri" data-en="Engineering Solutions">Mühendislik Çözümleri</span>
+      <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-zinc-100 leading-tight mb-6">
+        <span data-tr="Yatırımınızı " data-en="Your Investment, ">Yatırımınızı </span>
+        <span class="text-[#3b82f6]" data-tr="Veriye Dayalı" data-en="Data-Driven">Veriye Dayalı</span><br>
+        <span data-tr="Planlayın" data-en="Planning">Planlayın</span>
+      </h1>
+      <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mb-8" data-tr="Yatırım analizi hesaplayıcımızla geri ödeme sürenizi öğrenin. Yeşil enerji entegrasyonunu keşfedin. Akıllı depo yazılımıyla geleceğe hazırlanın." data-en="Learn your payback period with our investment analysis calculator. Explore green energy integration. Prepare for the future with smart warehouse software.">
+        Yatırım analizi hesaplayıcımızla geri ödeme sürenizi öğrenin. Yeşil enerji entegrasyonunu keşfedin. Akıllı depo yazılımıyla geleceğe hazırlanın.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#hesaplayici" class="bg-[#3b82f6] hover:bg-[#1d4ed8] text-white font-semibold px-6 py-3 rounded-xl transition text-sm" data-tr="Hesaplayıcıyı Kullan" data-en="Use Calculator">Hesaplayıcıyı Kullan</a>
+        <a href="iletisim.html" class="border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-semibold px-6 py-3 rounded-xl transition text-sm" data-tr="Uzmanla Görüş" data-en="Talk to an Expert">Uzmanla Görüş</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ BAĞLANTI BANDI — HİZMETLER ═══════════════════════ -->
+<section style="background:var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+    <div class="flex flex-wrap items-center gap-4 text-sm">
+      <span class="text-zinc-500 font-medium" data-tr="Hangi hizmet için analiz istiyorsunuz?" data-en="Which service are you analyzing?">Hangi hizmet için analiz istiyorsunuz?</span>
+      <div class="flex flex-wrap gap-2">
+        <a href="hizmetler.html#soguk-oda" class="bg-[#111316] border border-[#1f2126] hover:border-[#3b82f6] text-zinc-300 hover:text-[#60a5fa] text-xs font-semibold px-3.5 py-1.5 rounded-lg transition" data-tr="Soğuk Oda" data-en="Cold Room">Soğuk Oda</a>
+        <a href="hizmetler.html#konteyner" class="bg-[#111316] border border-[#1f2126] hover:border-[#3b82f6] text-zinc-300 hover:text-[#60a5fa] text-xs font-semibold px-3.5 py-1.5 rounded-lg transition" data-tr="Mobil Konteyner" data-en="Mobile Container">Mobil Konteyner</a>
+        <a href="hizmetler.html#blast" class="bg-[#111316] border border-[#1f2126] hover:border-[#3b82f6] text-zinc-300 hover:text-[#60a5fa] text-xs font-semibold px-3.5 py-1.5 rounded-lg transition" data-tr="Blast Freezer" data-en="Blast Freezer">Blast Freezer</a>
+        <a href="hizmetler.html#iot" class="bg-[#111316] border border-[#1f2126] hover:border-[#3b82f6] text-zinc-300 hover:text-[#60a5fa] text-xs font-semibold px-3.5 py-1.5 rounded-lg transition" data-tr="IoT İzleme" data-en="IoT Monitoring">IoT İzleme</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ YATIRIM ANALİZİ HESAPLAYICI ═══════════════════════ -->
+<section id="hesaplayici" style="background:var(--bg);" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="mb-12 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-3 block" data-tr="Yatırım Analizi" data-en="Investment Analysis">Yatırım Analizi</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100 mb-4" data-tr="Geri Ödeme Hesaplayıcısı" data-en="Payback Period Calculator">Geri Ödeme Hesaplayıcısı</h2>
+      <p class="text-zinc-400 text-sm sm:text-base max-w-xl" data-tr="Bilgilerinizi girin, tahmini yatırım aralığınızı ve geri ödeme sürenizi anında görün. Kesin teklif için iletişime geçin." data-en="Enter your details and instantly see your estimated investment range and payback period. Contact us for a precise quote.">
+        Bilgilerinizi girin, tahmini yatırım aralığınızı ve geri ödeme sürenizi anında görün. Kesin teklif için iletişime geçin.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-start fade-up">
+
+      <!-- Sol: Girdiler -->
+      <div class="card p-7 sm:p-8">
+        <h3 class="font-bold text-lg text-zinc-100 mb-6" data-tr="Projenizi Tanımlayın" data-en="Define Your Project">Projenizi Tanımlayın</h3>
+
+        <!-- Konteyner / Sistem Tipi -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2.5" data-tr="Sistem Tipi" data-en="System Type">Sistem Tipi</label>
+          <div class="grid grid-cols-3 gap-2" id="systemTypeBtns">
+            <button onclick="selectSystem('10ft')" id="sys-10ft" class="sys-btn active-sys py-3 text-sm font-bold rounded-xl border border-[#3b82f6] bg-[rgba(59,130,246,0.1)] text-[#60a5fa] transition">10 ft</button>
+            <button onclick="selectSystem('20ft')" id="sys-20ft" class="sys-btn py-3 text-sm font-bold rounded-xl border border-zinc-700 text-zinc-400 hover:border-zinc-500 transition">20 ft</button>
+            <button onclick="selectSystem('40ft')" id="sys-40ft" class="sys-btn py-3 text-sm font-bold rounded-xl border border-zinc-700 text-zinc-400 hover:border-zinc-500 transition">40 ft</button>
+          </div>
+          <p class="text-xs text-zinc-500 mt-2.5" id="systemDesc">
+            <span data-tr="Küçük işletmeler ve çiftçiler için kompakt çözüm — 15 m² depolama alanı" data-en="Compact solution for small businesses and farmers — 15 m² storage area">Küçük işletmeler ve çiftçiler için kompakt çözüm — 15 m² depolama alanı</span>
+          </p>
+        </div>
+
+        <!-- Sektör -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2.5" data-tr="Sektörünüz" data-en="Your Sector">Sektörünüz</label>
+          <select id="sectorSelect" class="calc-input" onchange="recalculate()">
+            <option value="gida" data-tr="Gıda & Tarım" data-en="Food & Agriculture">Gıda & Tarım</option>
+            <option value="ilac" data-tr="İlaç & Tıbbi" data-en="Pharma & Medical">İlaç & Tıbbi</option>
+            <option value="balikcilik" data-tr="Balıkçılık & Deniz Ürünleri" data-en="Fisheries & Seafood">Balıkçılık & Deniz Ürünleri</option>
+            <option value="market" data-tr="Market & Perakende" data-en="Supermarket & Retail">Market & Perakende</option>
+            <option value="lojistik" data-tr="Lojistik & Taşımacılık" data-en="Logistics & Transportation">Lojistik & Taşımacılık</option>
+          </select>
+        </div>
+
+        <!-- Mevcut aylık maliyet -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="text-xs font-bold uppercase tracking-widest text-zinc-500" data-tr="Mevcut Aylık Soğutma Maliyeti" data-en="Current Monthly Cooling Cost">Mevcut Aylık Soğutma Maliyeti</label>
+            <span class="text-sm font-bold text-zinc-100 tabular" id="costDisplay">₺20.000</span>
+          </div>
+          <input type="range" id="costSlider" min="5000" max="150000" step="2500" value="20000" oninput="updateCostDisplay(this.value); recalculate()">
+          <div class="flex justify-between text-xs text-zinc-600 mt-1.5">
+            <span>₺5.000</span>
+            <span>₺150.000</span>
+          </div>
+        </div>
+
+        <!-- Yıllık elektrik fiyat artışı -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="text-xs font-bold uppercase tracking-widest text-zinc-500" data-tr="Beklenen Yıllık Enerji Enflasyonu" data-en="Expected Annual Energy Inflation">Beklenen Yıllık Enerji Enflasyonu</label>
+            <span class="text-sm font-bold text-zinc-100 tabular" id="inflDisplay">%30</span>
+          </div>
+          <input type="range" id="inflSlider" min="10" max="60" step="5" value="30" oninput="updateInflDisplay(this.value); recalculate()">
+          <div class="flex justify-between text-xs text-zinc-600 mt-1.5">
+            <span>%10</span>
+            <span>%60</span>
+          </div>
+        </div>
+
+        <!-- Yeşil enerji toggle -->
+        <div class="flex items-center justify-between p-4 rounded-xl" style="background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.15);">
+          <div>
+            <div class="text-sm font-semibold text-emerald-400" data-tr="Yeşil Enerji Paketi" data-en="Green Energy Package">Yeşil Enerji Paketi</div>
+            <div class="text-xs text-zinc-500 mt-0.5" data-tr="Güneş paneli + batarya hibrit entegrasyonu" data-en="Solar panel + battery hybrid integration">Güneş paneli + batarya hibrit entegrasyonu</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer ml-4 flex-shrink-0">
+            <input type="checkbox" id="greenToggle" class="sr-only peer" onchange="recalculate()">
+            <div class="w-11 h-6 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+          </label>
+        </div>
+
+        <p class="text-xs text-zinc-600 mt-5 leading-relaxed" data-tr="* Bu hesaplayıcı tahmini değerler sunar. Kesin fiyat ve teknik analiz için NexFrigo mühendisleriyle iletişime geçin." data-en="* This calculator provides estimated values. Contact NexFrigo engineers for precise pricing and technical analysis.">
+          * Bu hesaplayıcı tahmini değerler sunar. Kesin fiyat ve teknik analiz için NexFrigo mühendisleriyle iletişime geçin.
+        </p>
+      </div>
+
+      <!-- Sağ: Sonuçlar -->
+      <div class="space-y-5">
+
+        <!-- Ana sonuç kutusu -->
+        <div class="result-box p-7">
+          <div class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-5" data-tr="Tahmini Analiz Sonucu" data-en="Estimated Analysis Result">Tahmini Analiz Sonucu</div>
+
+          <!-- Yatırım aralığı -->
+          <!-- BURAYI DÜZENLE: Fiyat aralıkları piyasa koşullarına göre güncelleyin -->
+          <div class="mb-6">
+            <div class="text-xs text-zinc-500 mb-1" data-tr="Tahmini Yatırım Aralığı" data-en="Estimated Investment Range">Tahmini Yatırım Aralığı</div>
+            <div class="text-3xl font-extrabold tracking-tight text-zinc-100 tabular" id="investRange">₺180.000 – ₺240.000</div>
+            <div class="text-xs text-zinc-500 mt-1" data-tr="KDV hariç, kurulum dahil" data-en="Excl. VAT, incl. installation">KDV hariç, kurulum dahil</div>
+          </div>
+
+          <!-- Metrikler grid -->
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-[rgba(8,9,10,0.6)] rounded-xl p-4">
+              <div class="text-xs text-zinc-500 mb-1" data-tr="Tahmini Geri Ödeme" data-en="Est. Payback Period">Tahmini Geri Ödeme</div>
+              <div class="text-2xl font-extrabold tabular text-zinc-100" id="paybackResult">3.2 <span class="text-base font-semibold text-zinc-400" data-tr="yıl" data-en="yr">yıl</span></div>
+            </div>
+            <div class="bg-[rgba(8,9,10,0.6)] rounded-xl p-4">
+              <div class="text-xs text-zinc-500 mb-1" data-tr="5 Yıllık Net Tasarruf" data-en="5-Year Net Savings">5 Yıllık Net Tasarruf</div>
+              <div class="text-2xl font-extrabold tabular text-emerald-400" id="savingsResult">₺342.000</div>
+            </div>
+          </div>
+
+          <!-- Verimlilik çubuğu -->
+          <div class="mb-4">
+            <div class="flex justify-between text-xs text-zinc-500 mb-2">
+              <span data-tr="Tahmini Enerji Verimliliği Artışı" data-en="Est. Energy Efficiency Gain">Tahmini Enerji Verimliliği Artışı</span>
+              <span class="font-bold text-zinc-300 tabular" id="efficiencyPct">%28</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="efficiencyBar" style="width:28%"></div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="flex justify-between text-xs text-zinc-500 mb-2">
+              <span data-tr="Arıza Riski Azalması" data-en="Failure Risk Reduction">Arıza Riski Azalması</span>
+              <span class="font-bold text-zinc-300 tabular" id="riskPct">%65</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="riskBar" style="width:65%; background: linear-gradient(90deg, #3b82f6, #8b5cf6)"></div>
+            </div>
+          </div>
+
+          <!-- Yeşil enerji ekstra tasarruf satırı -->
+          <div id="greenBonus" class="hidden mt-4 p-3 rounded-lg" style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.15);">
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="text-xs font-semibold text-emerald-400" data-tr="Yeşil Enerji Paketi ile +₺" data-en="With Green Energy Package +₺">Yeşil Enerji Paketi ile +₺</span>
+              <span class="text-xs font-bold text-emerald-400 tabular" id="greenBonusAmt">48.000</span>
+              <span class="text-xs text-emerald-600" data-tr="ek tasarruf / 5 yıl" data-en="extra savings / 5 yr">ek tasarruf / 5 yıl</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-zinc-100 text-sm" data-tr="Bu rakamları gerçeğe dönüştürelim" data-en="Let's turn these numbers into reality">Bu rakamları gerçeğe dönüştürelim</div>
+            <div class="text-xs text-zinc-500 mt-0.5" data-tr="Mühendisimiz 24 saat içinde kesin teklif sunar" data-en="Our engineer will provide a precise quote within 24 hours">Mühendisimiz 24 saat içinde kesin teklif sunar</div>
+          </div>
+          <div class="flex gap-2 flex-shrink-0">
+            <a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              WhatsApp
+            </a>
+            <a href="iletisim.html" class="flex items-center gap-1.5 border border-zinc-700 hover:border-zinc-500 text-zinc-300 text-xs font-bold px-4 py-2.5 rounded-lg transition" data-tr="Form Doldur" data-en="Fill Form">Form Doldur</a>
+          </div>
+        </div>
+
+        <!-- Güven notu -->
+        <div class="flex items-start gap-3 px-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" class="flex-shrink-0 mt-0.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <p class="text-xs text-zinc-500 leading-relaxed" data-tr="Üretici Garantisi + NexFrigo Servis Güvencesi kapsamında tüm sistemler sağlanmaktadır." data-en="All systems are provided under Manufacturer's Warranty + NexFrigo Service Assurance.">
+            Üretici Garantisi + NexFrigo Servis Güvencesi kapsamında tüm sistemler sağlanmaktadır.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ YEŞİL ENERJİ ═══════════════════════ -->
+<section id="yesil-enerji" style="background:var(--bg-2); border-top:1px solid var(--border);" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Sol: Metin -->
+      <div class="fade-up">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 mb-3 block" data-tr="Yeşil Enerji Çözümleri" data-en="Green Energy Solutions">Yeşil Enerji Çözümleri</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100 mb-5" data-tr="Güneş Enerjisi ile Çalışan Soğuk Zincir" data-en="Solar-Powered Cold Chain">Güneş Enerjisi ile Çalışan Soğuk Zincir</h2>
+        <p class="text-zinc-400 text-sm leading-relaxed mb-7" data-tr="Şebeke bağımsız veya hibrit konfigürasyonlarla konteyner sistemlerinize güneş paneli ve batarya depolama entegre ediyoruz. Elektrik kesintilerinde kesintisiz soğutma, daha düşük işletme maliyeti." data-en="We integrate solar panels and battery storage into your container systems with grid-independent or hybrid configurations. Uninterrupted cooling during power outages, lower operating costs.">
+          Şebeke bağımsız veya hibrit konfigürasyonlarla konteyner sistemlerinize güneş paneli ve batarya depolama entegre ediyoruz. Elektrik kesintilerinde kesintisiz soğutma, daha düşük işletme maliyeti.
+        </p>
+
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-zinc-200" data-tr="Hibrit veya Tam Bağımsız" data-en="Hybrid or Fully Off-Grid">Hibrit veya Tam Bağımsız</div>
+              <div class="text-xs text-zinc-500 mt-0.5" data-tr="Şebeke kesintilerinde batarya devreye girer, soğutma devam eder" data-en="Battery kicks in during grid outages, cooling continues">Şebeke kesintilerinde batarya devreye girer, soğutma devam eder</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-zinc-200" data-tr="Mevcut Konteynerlere Entegrasyon" data-en="Integration to Existing Containers">Mevcut Konteynerlere Entegrasyon</div>
+              <div class="text-xs text-zinc-500 mt-0.5" data-tr="10 ft, 20 ft ve 40 ft modellerin tamamına uygulanabilir" data-en="Applicable to all 10 ft, 20 ft and 40 ft models">10 ft, 20 ft ve 40 ft modellerin tamamına uygulanabilir</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-zinc-200" data-tr="R290 (Propan) ile Düşük GWP" data-en="Low GWP with R290 (Propane)">R290 (Propan) ile Düşük GWP</div>
+              <div class="text-xs text-zinc-500 mt-0.5" data-tr="Yeşil enerji ile doğal soğutucu gazı — karbon ayak izi minimumda" data-en="Natural refrigerant with green energy — minimum carbon footprint">Yeşil enerji ile doğal soğutucu gazı — karbon ayak izi minimumda</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-zinc-200" data-tr="IoT ile Gerçek Zamanlı Enerji İzleme" data-en="Real-Time Energy Monitoring with IoT">IoT ile Gerçek Zamanlı Enerji İzleme</div>
+              <div class="text-xs text-zinc-500 mt-0.5" data-tr="Panel üretimi, batarya doluluk ve tüketim grafikleri — telefonda" data-en="Panel output, battery level and consumption charts — on your phone">Panel üretimi, batarya doluluk ve tüketim grafikleri — telefonda</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="iletisim.html" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition" data-tr="Yeşil Enerji Paketi Hakkında Bilgi Al" data-en="Learn About Green Energy Package">Yeşil Enerji Paketi Hakkında Bilgi Al →</a>
+      </div>
+
+      <!-- Sağ: İstatistik kutuları -->
+      <div class="grid grid-cols-2 gap-4 fade-up">
+        <div class="energy-stat p-5">
+          <div class="text-2xl font-extrabold text-emerald-400 tabular mb-1">%40</div>
+          <div class="text-xs text-zinc-400 leading-snug" data-tr="Ortalama elektrik faturası azalması (güneş + batarya hibrit)" data-en="Average electricity bill reduction (solar + battery hybrid)">Ortalama elektrik faturası azalması</div>
+          <div class="text-xs text-zinc-600 mt-1" data-tr="(güneş + batarya hibrit)" data-en="(solar + battery hybrid)">(güneş + batarya hibrit)</div>
+        </div>
+        <div class="energy-stat p-5">
+          <div class="text-2xl font-extrabold text-[#3b82f6] tabular mb-1">72 sa.</div>
+          <div class="text-xs text-zinc-400 leading-snug" data-tr="Batarya yedekleme ile kesintisiz çalışma süresi" data-en="Uninterrupted runtime with battery backup">Kesintisiz batarya yedek süresi</div>
+          <div class="text-xs text-zinc-600 mt-1" data-tr="(kapasiteye göre değişir)" data-en="(varies by capacity)">(kapasiteye göre değişir)</div>
+        </div>
+        <div class="energy-stat p-5">
+          <div class="text-2xl font-extrabold text-violet-400 tabular mb-1">R290</div>
+          <div class="text-xs text-zinc-400 leading-snug" data-tr="Düşük GWP propan soğutucu gaz seçeneği" data-en="Low GWP propane refrigerant option">Düşük GWP propan soğutucu gaz</div>
+          <div class="text-xs text-zinc-600 mt-1" data-tr="veya R448A — bütçeye göre" data-en="or R448A — budget dependent">veya R448A — bütçeye göre</div>
+        </div>
+        <div class="energy-stat p-5">
+          <div class="text-2xl font-extrabold text-amber-400 tabular mb-1">42 kg/m²</div>
+          <div class="text-xs text-zinc-400 leading-snug" data-tr="42 dansite PU sandviç panel ile üstün yalıtım" data-en="Superior insulation with 42 density PU sandwich panel">42 dansite PU sandviç panel yalıtımı</div>
+          <div class="text-xs text-zinc-600 mt-1" data-tr="Teknik şeffaflık garantisi" data-en="Technical transparency guarantee">Teknik şeffaflık garantisi</div>
+        </div>
+
+        <!-- Görsel blok -->
+        <div class="col-span-2 rounded-xl overflow-hidden relative" style="height:180px; background: linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(59,130,246,0.08) 100%); border:1px solid rgba(16,185,129,0.15);">
+          <div class="absolute inset-0 flex items-center justify-center flex-col gap-2 p-5">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <div class="text-center">
+              <div class="text-sm font-bold text-emerald-400" data-tr="Güneş + Batarya + Soğutma" data-en="Solar + Battery + Cooling">Güneş + Batarya + Soğutma</div>
+              <div class="text-xs text-zinc-500 mt-1" data-tr="Entegre hibrit sistem — tek çatı altında" data-en="Integrated hybrid system — under one roof">Entegre hibrit sistem — tek çatı altında</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ AKILLI DEPO YAZILIMI ═══════════════════════ -->
+<section id="yazilim" style="background:var(--bg);" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="mb-12 fade-up flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-violet-400" data-tr="Dijital Çözümler" data-en="Digital Solutions">Dijital Çözümler</span>
+          <span class="coming-soon-badge" data-tr="Yakında" data-en="Coming Soon">Yakında</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100 mb-4" data-tr="Akıllı Depo Yönetim Yazılımı" data-en="Smart Warehouse Management Software">Akıllı Depo Yönetim Yazılımı</h2>
+        <p class="text-zinc-400 text-sm leading-relaxed max-w-xl" data-tr="Mevcut ve yeni NexFrigo soğuk odalarına entegre edilebilen, telefon, tablet ve TV ekranı destekli yönetim platformu. IoT sensörlerinden gelen veriyi anlamlı aksiyona dönüştürür." data-en="A management platform integrable with existing and new NexFrigo cold rooms, supporting phone, tablet and TV screen. Turns data from IoT sensors into meaningful action.">
+          Mevcut ve yeni NexFrigo soğuk odalarına entegre edilebilen, telefon, tablet ve TV ekranı destekli yönetim platformu. IoT sensörlerinden gelen veriyi anlamlı aksiyona dönüştürür.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 fade-up">
+
+      <div class="card p-6">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.2);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="font-bold text-base text-zinc-100 mb-2" data-tr="Çoklu Ekran Desteği" data-en="Multi-Screen Support">Çoklu Ekran Desteği</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed" data-tr="Telefon, tablet veya depo TV ekranında anlık sıcaklık, nem ve alarm paneli." data-en="Real-time temperature, humidity and alarm panel on phone, tablet or warehouse TV screen.">Telefon, tablet veya depo TV ekranında anlık sıcaklık, nem ve alarm paneli.</p>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          <span class="feature-pill">iOS</span>
+          <span class="feature-pill">Android</span>
+          <span class="feature-pill">Web</span>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="font-bold text-base text-zinc-100 mb-2" data-tr="±0.1°C Hassasiyetle İzleme" data-en="±0.1°C Precision Monitoring">±0.1°C Hassasiyetle İzleme</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed" data-tr="NexFrigo IoT sensörleri 5 dakikada bir veri gönderir. Geçmiş grafikler, eğilim analizi ve anormallik tespiti." data-en="NexFrigo IoT sensors send data every 5 minutes. Historical graphs, trend analysis and anomaly detection.">NexFrigo IoT sensörleri 5 dakikada bir veri gönderir. Geçmiş grafikler, eğilim analizi ve anormallik tespiti.</p>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          <span class="feature-pill">±0.1°C</span>
+          <span class="feature-pill">5 dk. güncelleme</span>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.15);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3 class="font-bold text-base text-zinc-100 mb-2" data-tr="Otomatik Alarm & Bildirim" data-en="Automatic Alarm & Notification">Otomatik Alarm & Bildirim</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed" data-tr="Sıcaklık limiti aşımında SMS, WhatsApp ve uygulama bildirimi. Kapı açık kalma alarmı. Kompresör arıza uyarısı." data-en="SMS, WhatsApp and app notification on temperature limit breach. Door open alert. Compressor fault warning.">Sıcaklık limiti aşımında SMS, WhatsApp ve uygulama bildirimi. Kapı açık kalma alarmı. Kompresör arıza uyarısı.</p>
+      </div>
+
+      <div class="card p-6">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.2);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3 class="font-bold text-base text-zinc-100 mb-2" data-tr="GDP & HACCP Uyumlu Raporlama" data-en="GDP & HACCP Compliant Reporting">GDP & HACCP Uyumlu Raporlama</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed" data-tr="Denetim için hazır sıcaklık kayıt raporları. İlaç ve gıda sektörü mevzuat uyumlu PDF çıktı." data-en="Audit-ready temperature recording reports. Pharma and food sector compliant PDF output.">Denetim için hazır sıcaklık kayıt raporları. İlaç ve gıda sektörü mevzuat uyumlu PDF çıktı.</p>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          <span class="feature-pill">GDP</span>
+          <span class="feature-pill">HACCP</span>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3 class="font-bold text-base text-zinc-100 mb-2" data-tr="Çoklu Lokasyon Yönetimi" data-en="Multi-Location Management">Çoklu Lokasyon Yönetimi</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed" data-tr="Farklı şehirlerdeki tüm depolarınızı tek ekranda görün. Zincir market ve lojistik firmaları için ideal." data-en="View all your warehouses in different cities on one screen. Ideal for chain supermarkets and logistics companies.">Farklı şehirlerdeki tüm depolarınızı tek ekranda görün. Zincir market ve lojistik firmaları için ideal.</p>
+      </div>
+
+      <div class="card p-6">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.15);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="font-bold text-base text-zinc-100 mb-2" data-tr="Mevcut Sisteme Entegrasyon" data-en="Integration to Existing Systems">Mevcut Sisteme Entegrasyon</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed" data-tr="NexFrigo kurulmayan soğuk odalara da IoT sensör montajıyla yazılım hizmeti verilebilir. Mevcut yatırımınızı dijitalleştirin." data-en="Software service can be provided with IoT sensor installation for cold rooms not installed by NexFrigo. Digitize your existing investment.">NexFrigo kurulmayan soğuk odalara da IoT sensör montajıyla yazılım hizmeti verilebilir. Mevcut yatırımınızı dijitalleştirin.</p>
+      </div>
+
+    </div>
+
+    <!-- Ön kayıt -->
+    <div class="mt-10 p-6 sm:p-8 rounded-2xl fade-up" style="background: linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(59,130,246,0.06) 100%); border:1px solid rgba(139,92,246,0.2);">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="coming-soon-badge" data-tr="Geliştirme Aşaması" data-en="In Development">Geliştirme Aşaması</span>
+          </div>
+          <div class="font-bold text-lg text-zinc-100" data-tr="Erken Erişim Listesine Katılın" data-en="Join the Early Access List">Erken Erişim Listesine Katılın</div>
+          <div class="text-sm text-zinc-400 mt-1" data-tr="Yazılım hazır olduğunda ilk siz haberdar olun. Erken kullanıcılara özel fiyatlandırma uygulanacaktır." data-en="Be the first to know when the software is ready. Special pricing will apply to early users.">Yazılım hazır olduğunda ilk siz haberdar olun. Erken kullanıcılara özel fiyatlandırma uygulanacaktır.</div>
+        </div>
+        <a href="mailto:info@nexfrigo.com?subject=Akıllı Depo Yazılımı - Erken Erişim" class="flex-shrink-0 bg-violet-600 hover:bg-violet-500 text-white font-semibold px-6 py-3 rounded-xl text-sm transition" data-tr="Bilgi Almak İstiyorum" data-en="I Want to Be Informed">Bilgi Almak İstiyorum →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════ CTA BANDI ═══════════════════════ -->
+<section class="cta-band py-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto text-center fade-up">
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100 mb-4" data-tr="Projeniz İçin Doğru Çözümü Birlikte Bulalım" data-en="Let's Find the Right Solution for Your Project Together">Projeniz İçin Doğru Çözümü Birlikte Bulalım</h2>
+    <p class="text-zinc-400 text-sm mb-8 max-w-xl mx-auto" data-tr="Hesaplayıcı tahmini değerler sunar. Gerçek teklifiniz için mühendisimizle 15 dakikalık ücretsiz danışma görüşmesi yapın." data-en="The calculator provides estimated values. Book a free 15-minute consultation with our engineer for your actual quote.">
+      Hesaplayıcı tahmini değerler sunar. Gerçek teklifiniz için mühendisimizle 15 dakikalık ücretsiz danışma görüşmesi yapın.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl transition text-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        <span data-tr="WhatsApp ile Yazın" data-en="Message on WhatsApp">WhatsApp ile Yazın</span>
+      </a>
+      <a href="tel:+905383627763" class="flex items-center gap-2 border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-semibold px-6 py-3 rounded-xl transition text-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="tabular">+90 538 362 77 63</span>
+      </a>
+      <a href="iletisim.html" class="flex items-center gap-2 border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-semibold px-6 py-3 rounded-xl transition text-sm" data-tr="Form ile Teklif İste" data-en="Request Quote via Form">Form ile Teklif İste</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer class="py-14 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Marka -->
+      <div>
+        <a href="index.html" class="flex items-center gap-3 mb-4">
+          <img src="nexfrigo-logo.png" alt="NexFrigo" class="h-9 w-auto object-contain">
+          <div class="leading-tight">
+            <div class="font-extrabold text-lg tracking-tight"><span class="text-[#3b82f6]">NEX</span><span class="text-zinc-100">FRIGO</span></div>
+            <div class="text-[9px] uppercase tracking-[0.2em] text-zinc-600">Industrial Cold Systems</div>
+          </div>
+        </a>
+        <p class="text-xs text-zinc-500 leading-relaxed mb-4" data-tr="Türkiye'nin soğuk zincir mühendislik firması. Kurulumdan dijital izlemeye tam çözüm." data-en="Turkey's cold chain engineering company. Complete solutions from installation to digital monitoring.">Türkiye'nin soğuk zincir mühendislik firması. Kurulumdan dijital izlemeye tam çözüm.</p>
+        <div class="text-xs text-zinc-600" data-tr="Başakşehir, İkitelli OSB, İstanbul" data-en="Başakşehir, İkitelli OSB, Istanbul">Başakşehir, İkitelli OSB, İstanbul</div>
+      </div>
+
+      <!-- Hizmetler -->
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4" data-tr="Hizmetler" data-en="Services">Hizmetler</div>
+        <ul class="space-y-2.5">
+          <li><a href="hizmetler.html" class="footer-link" data-tr="Soğuk Oda Kurulumu" data-en="Cold Room Installation">Soğuk Oda Kurulumu</a></li>
+          <li><a href="hizmetler.html" class="footer-link" data-tr="Mobil Soğutma Konteyneri" data-en="Mobile Cooling Container">Mobil Soğutma Konteyneri</a></li>
+          <li><a href="hizmetler.html" class="footer-link" data-tr="Blast Freezer" data-en="Blast Freezer">Blast Freezer</a></li>
+          <li><a href="hizmetler.html" class="footer-link" data-tr="IoT Uzaktan İzleme" data-en="IoT Remote Monitoring">IoT Uzaktan İzleme</a></li>
+          <li><a href="hizmetler.html" class="footer-link" data-tr="Bakım Sözleşmesi" data-en="Maintenance Contract">Bakım Sözleşmesi</a></li>
+        </ul>
+      </div>
+
+      <!-- Kurumsal -->
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4" data-tr="Kurumsal" data-en="Corporate">Kurumsal</div>
+        <ul class="space-y-2.5">
+          <li><a href="hakkimizda.html" class="footer-link" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
+          <li><a href="cozumler.html" class="footer-link" data-tr="Çözümler" data-en="Solutions">Çözümler</a></li>
+          <li><a href="projeler.html" class="footer-link" data-tr="Projeler" data-en="Projects">Projeler</a></li>
+          <li><a href="iletisim.html" class="footer-link" data-tr="İletişim" data-en="Contact">İletişim</a></li>
+        </ul>
+      </div>
+
+      <!-- İletişim -->
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4" data-tr="İletişim" data-en="Contact">İletişim</div>
+        <ul class="space-y-3">
+          <li>
+            <a href="tel:+905383627763" class="footer-link flex items-center gap-2">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span class="tabular">+90 538 362 77 63</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:info@nexfrigo.com" class="footer-link flex items-center gap-2">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              info@nexfrigo.com
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="footer-link flex items-center gap-2">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-zinc-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div class="text-xs text-zinc-600" data-tr="© 2025 NexFrigo. Tüm hakları saklıdır." data-en="© 2025 NexFrigo. All rights reserved.">© 2025 NexFrigo. Tüm hakları saklıdır.</div>
+      <div class="text-xs text-zinc-600" data-tr="Üretici Garantisi + NexFrigo Servis Güvencesi" data-en="Manufacturer's Warranty + NexFrigo Service Assurance">Üretici Garantisi + NexFrigo Servis Güvencesi</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Sabit Buton -->
+<a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="wa-btn" aria-label="WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<!-- Scroll to Top -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Yukarı çık">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+// ─── DİL SİSTEMİ ───
+let lang = localStorage.getItem('nf_lang') || 'tr';
+function updateLang() {
+  document.querySelectorAll('[data-tr]').forEach(el => {
+    const v = el.getAttribute(lang === 'en' ? 'data-en' : 'data-tr');
+    if (v) el.textContent = v;
+  });
+  ['langBtn','langBtnMob'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.textContent = lang === 'tr' ? 'EN' : 'TR';
+  });
+  document.documentElement.lang = lang;
+  // Sektör seçenekleri de güncellenmeli
+  document.querySelectorAll('#sectorSelect option').forEach(opt => {
+    const v = opt.getAttribute(lang === 'en' ? 'data-en' : 'data-tr');
+    if (v) opt.textContent = v;
+  });
+}
+function toggleLang() {
+  lang = lang === 'tr' ? 'en' : 'tr';
+  localStorage.setItem('nf_lang', lang);
+  updateLang();
+}
+window.addEventListener('DOMContentLoaded', updateLang);
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// ─── SCROLL TOP ───
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ─── FADE UP ANIMATION ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ─── HESAPLAYICI ───
+// BURAYI DÜZENLE: Fiyat ve tasarruf katsayılarını piyasa verilerine göre güncelleyin
+const systemData = {
+  '10ft': {
+    desc_tr: 'Küçük işletmeler ve çiftçiler için kompakt çözüm — 15 m² depolama alanı',
+    desc_en: 'Compact solution for small businesses and farmers — 15 m² storage area',
+    investMin: 180000,  // BURAYI DÜZENLE
+    investMax: 240000,  // BURAYI DÜZENLE
+    savingRate: 0.22,   // Aylık maliyetin kaçı tasarruf edilir
+    efficiency: 28,
+    risk: 65
+  },
+  '20ft': {
+    desc_tr: 'Orta ölçekli işletmeler için standart çözüm — 30 m² depolama alanı',
+    desc_en: 'Standard solution for mid-sized businesses — 30 m² storage area',
+    investMin: 320000,  // BURAYI DÜZENLE
+    investMax: 420000,  // BURAYI DÜZENLE
+    savingRate: 0.25,
+    efficiency: 32,
+    risk: 70
+  },
+  '40ft': {
+    desc_tr: 'Büyük depo ve lojistik operasyonları için güçlü çözüm — 65 m² depolama alanı',
+    desc_en: 'Powerful solution for large warehouse and logistics operations — 65 m² storage area',
+    investMin: 580000,  // BURAYI DÜZENLE
+    investMax: 750000,  // BURAYI DÜZENLE
+    savingRate: 0.28,
+    efficiency: 35,
+    risk: 72
+  }
+};
+
+let currentSystem = '10ft';
+
+function selectSystem(sys) {
+  currentSystem = sys;
+  // Buton stillerini güncelle
+  document.querySelectorAll('.sys-btn').forEach(b => {
+    b.classList.remove('active-sys','border-[#3b82f6]','bg-[rgba(59,130,246,0.1)]','text-[#60a5fa]');
+    b.classList.add('border-zinc-700','text-zinc-400');
+  });
+  const active = document.getElementById('sys-' + sys);
+  active.classList.remove('border-zinc-700','text-zinc-400');
+  active.classList.add('active-sys','border-[#3b82f6]','bg-[rgba(59,130,246,0.1)]','text-[#60a5fa]');
+
+  // Açıklama güncelle
+  const desc = document.getElementById('systemDesc').querySelector('[data-tr]');
+  if (desc) {
+    desc.setAttribute('data-tr', systemData[sys].desc_tr);
+    desc.setAttribute('data-en', systemData[sys].desc_en);
+    desc.textContent = lang === 'en' ? systemData[sys].desc_en : systemData[sys].desc_tr;
+  }
+  recalculate();
+}
+
+function updateCostDisplay(v) {
+  document.getElementById('costDisplay').textContent = '₺' + Number(v).toLocaleString('tr-TR');
+}
+
+function updateInflDisplay(v) {
+  document.getElementById('inflDisplay').textContent = '%' + v;
+}
+
+function formatTL(n) {
+  return '₺' + Math.round(n).toLocaleString('tr-TR');
+}
+
+function recalculate() {
+  const cost = parseInt(document.getElementById('costSlider').value);
+  const infl = parseInt(document.getElementById('inflSlider').value) / 100;
+  const green = document.getElementById('greenToggle').checked;
+  const sys = systemData[currentSystem];
+
+  // BURAYI DÜZENLE: Hesaplama mantığını gerçek maliyet verilerine göre uyarlayın
+  const investMin = sys.investMin;
+  const investMax = sys.investMax;
+  const investMid = (investMin + investMax) / 2;
+
+  // Sektöre göre katsayı
+  const sector = document.getElementById('sectorSelect').value;
+  const sectorMultiplier = { gida: 1.0, ilac: 1.15, balikcilik: 1.05, market: 0.95, lojistik: 1.0 };
+  const sm = sectorMultiplier[sector] || 1;
+
+  // Aylık tasarruf tahmini
+  const monthlySaving = cost * sys.savingRate * sm;
+  const greenMultiplier = green ? 1.15 : 1.0;
+  const adjustedMonthlySaving = monthlySaving * greenMultiplier;
+
+  // 5 yıllık toplam tasarruf (enerji enflasyonu dahil)
+  let totalSaving = 0;
+  let mSaving = adjustedMonthlySaving;
+  for (let y = 0; y < 5; y++) {
+    totalSaving += mSaving * 12;
+    mSaving *= (1 + infl);
+  }
+  const netSaving = totalSaving - investMid;
+
+  // Geri ödeme (yıl)
+  const annualSaving = adjustedMonthlySaving * 12;
+  const payback = annualSaving > 0 ? (investMid / annualSaving) : 99;
+
+  // Yeşil bonus
+  const greenBonus = green ? adjustedMonthlySaving * 12 * 5 * 0.12 : 0;
+
+  // UI güncelle
+  document.getElementById('investRange').textContent = formatTL(investMin) + ' – ' + formatTL(investMax);
+  document.getElementById('paybackResult').innerHTML = payback.toFixed(1) + ' <span class="text-base font-semibold text-zinc-400" data-tr="yıl" data-en="yr">' + (lang === 'en' ? 'yr' : 'yıl') + '</span>';
+  document.getElementById('savingsResult').textContent = netSaving > 0 ? formatTL(netSaving) : '—';
+  document.getElementById('efficiencyPct').textContent = '%' + (sys.efficiency + (green ? 8 : 0));
+  document.getElementById('efficiencyBar').style.width = (sys.efficiency + (green ? 8 : 0)) + '%';
+  document.getElementById('riskPct').textContent = '%' + sys.risk;
+  document.getElementById('riskBar').style.width = sys.risk + '%';
+
+  // Yeşil bonus satırı
+  const gb = document.getElementById('greenBonus');
+  if (green) {
+    gb.classList.remove('hidden');
+    document.getElementById('greenBonusAmt').textContent = Math.round(greenBonus).toLocaleString('tr-TR');
+  } else {
+    gb.classList.add('hidden');
+  }
+}
+
+// İlk yükleme
+updateCostDisplay(20000);
+recalculate();
+</script>
+
+</body>
+</html>

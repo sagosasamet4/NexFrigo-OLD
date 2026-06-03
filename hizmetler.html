@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hizmetler | NexFrigo — Industrial Cold Systems</title>
+
+<meta name="description" content="Endüstriyel soğuk oda, mobil konteyner (10ft/20ft/40ft), blast freezer, iklimlendirme, market vitrin dolapları, tıbbi atık çözümleri, IoT izleme ve bakım sözleşmesi.">
+<meta property="og:title" content="Hizmetler | NexFrigo">
+<meta property="og:image" content="nexfrigo-logo.png">
+<link rel="icon" type="image/png" href="nexfrigo-logo.png">
+<link rel="apple-touch-icon" href="nexfrigo-logo.png">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --brand:        #3b82f6;
+  --brand-dark:   #1d4ed8;
+  --bg:           #08090a;
+  --bg-2:         #0d0e10;
+  --bg-3:         #111316;
+  --border:       #1f2126;
+}
+* { box-sizing: border-box; }
+html { overflow-y: scroll; scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', -apple-system, sans-serif;
+  background: var(--bg);
+  color: #f0f2f5;
+  -webkit-font-smoothing: antialiased;
+}
+nav.main-nav { position: sticky; top: 0; z-index: 100; }
+.tabular { font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+
+/* ─── KATEGORİ SEKME (Tab) ─── */
+.tabs-bar {
+  position: sticky;
+  top: 76px;
+  z-index: 40;
+  background: rgba(13,14,16,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: #d4d4d8; }
+.tab-btn.active {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.4s ease both; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ─── HİZMET KARTI ─── */
+.svc-card {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+}
+.svc-card:hover { border-color: rgba(59,130,246,0.3); }
+.svc-card-head {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.svc-card-body { padding: 24px 28px; }
+.svc-ico-big {
+  width: 52px;
+  height: 52px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.22);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.svc-ico-big svg {
+  width: 26px; height: 26px;
+  stroke: var(--brand);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ─── ETİKETLER ─── */
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: #60a5fa;
+  padding: 4px 11px;
+  border-radius: 7px;
+}
+.tag-amber {
+  background: rgba(245,158,11,0.1);
+  border-color: rgba(245,158,11,0.22);
+  color: #fbbf24;
+}
+.tag-green {
+  background: rgba(16,185,129,0.1);
+  border-color: rgba(16,185,129,0.22);
+  color: #34d399;
+}
+
+/* ─── TEKNİK ŞEFFAFLIK BLOĞU ─── */
+.transparency {
+  background: linear-gradient(135deg, rgba(59,130,246,0.04), transparent);
+  border: 1px solid rgba(59,130,246,0.15);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 18px;
+}
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-key { color: #a1a1aa; flex-shrink: 0; }
+.spec-val { color: #f0f2f5; text-align: right; }
+
+/* ─── MEVZUAT KUTUSU ─── */
+.legal-box {
+  background: rgba(245,158,11,0.05);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+
+/* ─── SCROLL TOP ─── */
+#scrollTop {
+  position: fixed; bottom: 86px; right: 22px; z-index: 50;
+  width: 42px; height: 42px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: all 0.3s;
+}
+#scrollTop.vis { opacity: 1; pointer-events: all; }
+#scrollTop:hover { background: var(--brand); border-color: var(--brand); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="main-nav border-b border-[#1f2126]/80 bg-[#08090a]/95 backdrop-blur-xl">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-[76px]">
+  <a href="index.html" class="flex items-center gap-3 flex-shrink-0">
+    <img src="nexfrigo-logo.png" alt="NexFrigo" class="h-11 w-auto object-contain">
+    <div class="hidden sm:block leading-tight">
+      <div class="font-extrabold text-xl tracking-tight"><span class="text-[#3b82f6]">NEX</span><span class="text-zinc-100">FRIGO</span></div>
+      <div class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mt-0.5">Industrial Cold Systems</div>
+    </div>
+  </a>
+  <div class="hidden lg:flex items-center gap-7">
+    <div class="flex gap-6 text-sm font-medium">
+      <a href="index.html"      class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Ana Sayfa"  data-en="Home">Ana Sayfa</a>
+      <a href="hakkimizda.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+      <a href="hizmetler.html"  class="text-zinc-100 border-b-2 border-[#3b82f6] pb-0.5" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+      <a href="cozumler.html"   class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Çözümler"   data-en="Solutions">Çözümler</a>
+      <a href="projeler.html"   class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Projeler"   data-en="Projects">Projeler</a>
+      <a href="iletisim.html"   class="text-zinc-400 hover:text-zinc-100 transition" data-tr="İletişim"   data-en="Contact">İletişim</a>
+    </div>
+    <a href="iletisim.html" class="bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition whitespace-nowrap"
+       data-tr="Teklif Al →" data-en="Get Quote →">Teklif Al →</a>
+    <button onclick="toggleLang()" id="langBtn" class="border border-zinc-700 hover:border-[#3b82f6] text-xs font-bold px-3 py-1.5 rounded-md text-zinc-300 transition">EN</button>
+  </div>
+  <div class="flex lg:hidden items-center gap-3">
+    <button onclick="toggleLang()" id="langBtnMob" class="border border-zinc-700 text-xs font-bold px-2.5 py-1.5 rounded-md text-zinc-300">EN</button>
+    <button onclick="toggleMenu()" class="text-zinc-400 hover:text-white p-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-6 h-6"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden border-t border-zinc-800 bg-[#08090a] px-4 pt-3 pb-5 space-y-1">
+  <a href="index.html"      class="flex justify-between items-center text-zinc-400 py-3 border-b border-zinc-800/60" data-tr="Ana Sayfa"  data-en="Home"><span>Ana Sayfa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <a href="hakkimizda.html" class="flex justify-between items-center text-zinc-400 py-3 border-b border-zinc-800/60" data-tr="Hakkımızda" data-en="About"><span>Hakkımızda</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <a href="hizmetler.html"  class="flex justify-between items-center text-zinc-100 font-semibold py-3 border-b border-zinc-800/60" data-tr="Hizmetler" data-en="Services"><span>Hizmetler</span><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <a href="cozumler.html"   class="flex justify-between items-center text-zinc-400 py-3 border-b border-zinc-800/60" data-tr="Çözümler" data-en="Solutions"><span>Çözümler</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <a href="projeler.html"   class="flex justify-between items-center text-zinc-400 py-3 border-b border-zinc-800/60" data-tr="Projeler" data-en="Projects"><span>Projeler</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <a href="iletisim.html"   class="flex justify-between items-center text-zinc-400 py-3" data-tr="İletişim" data-en="Contact"><span>İletişim</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg></a>
+  <a href="iletisim.html" class="block mt-4 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-center py-3.5 rounded-xl font-semibold transition" data-tr="Teklif Al →" data-en="Get Quote →">Teklif Al →</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-14 pb-10 px-4" style="background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(59,130,246,0.1) 0%,transparent 60%)">
+<div class="max-w-4xl mx-auto text-center">
+  <span class="inline-block text-[#3b82f6] text-xs font-bold tracking-widest uppercase bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20 mb-6"
+        data-tr="Hizmetlerimiz" data-en="Our Services">Hizmetlerimiz</span>
+  <h1 class="text-[2.4rem] sm:text-5xl font-extrabold mb-5 leading-tight tracking-tight">
+    <span data-tr="Soğuk Zincirinizin " data-en="Every Phase of ">Soğuk Zincirinizin </span>
+    <span class="text-[#3b82f6]" data-tr="Her Aşaması" data-en="Your Cold Chain">Her Aşaması</span>
+  </h1>
+  <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
+     data-tr="9 hizmet, 3 kategoride. Soğutma sistemlerinden özel çözümlere, dijital izlemeden bakıma — tek çatı altında anahtar teslim mühendislik."
+     data-en="9 services in 3 categories. From cooling systems to specialized solutions, digital monitoring to maintenance — turnkey engineering under one roof.">
+     9 hizmet, 3 kategoride. Soğutma sistemlerinden özel çözümlere, dijital izlemeden bakıma — tek çatı altında anahtar teslim mühendislik.
+  </p>
+</div>
+</section>
+
+<!-- KATEGORİ SEKMELERİ -->
+<div class="tabs-bar">
+<div class="max-w-7xl mx-auto px-4 overflow-x-auto">
+<div class="flex gap-2">
+  <button class="tab-btn active" data-tab="sogutma" onclick="switchTab('sogutma',this)">
+    <span data-tr="Soğutma Sistemleri" data-en="Cooling Systems">Soğutma Sistemleri</span>
+  </button>
+  <button class="tab-btn" data-tab="ozel" onclick="switchTab('ozel',this)">
+    <span data-tr="Özel Çözümler" data-en="Specialized Solutions">Özel Çözümler</span>
+  </button>
+  <button class="tab-btn" data-tab="dijital" onclick="switchTab('dijital',this)">
+    <span data-tr="Dijital & Destek" data-en="Digital & Support">Dijital & Destek</span>
+  </button>
+</div>
+</div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════
+     KATEGORİ 1: SOĞUTMA SİSTEMLERİ
+═════════════════════════════════════════════════════════════════ -->
+<div id="tab-sogutma" class="tab-content active">
+<section class="py-14 px-4">
+<div class="max-w-7xl mx-auto">
+  <div class="mb-8">
+    <div class="text-xs font-bold text-[#3b82f6] uppercase tracking-widest mb-2" data-tr="Kategori 01" data-en="Category 01">Kategori 01</div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-tr="Soğutma Sistemleri" data-en="Cooling Systems">Soğutma Sistemleri</h2>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 1: ENDÜSTRİYEL SOĞUK ODA ▼▼▼ -->
+  <div id="sogukoda" class="svc-card">
+    <div class="svc-card-head">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold mb-1 tracking-tight" data-tr="Endüstriyel Soğuk Oda Kurulumu" data-en="Industrial Cold Room Installation">Endüstriyel Soğuk Oda Kurulumu</h3>
+          <p class="text-zinc-400 text-sm" data-tr="Her kapasiteye, her sektöre, her sıcaklık aralığına özel modüler sistemler." data-en="Custom modular systems for every capacity, sector and temperature range.">Her kapasiteye, her sektöre, her sıcaklık aralığına özel modüler sistemler.</p>
+        </div>
+        <a href="iletisim.html" class="flex-shrink-0 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4"
+         data-tr="42 dansite PU sandviç panel sistemiyle modüler inşa edilen soğuk odalarımız; et deposundan ilaç deposuna, sebze muhafaza odasından derin donduruculara kadar geniş bir yelpazede hizmet verir. Her proje termodinamik yük analizi ile başlar."
+         data-en="Our cold rooms, built modularly with 42 density PU sandwich panels, serve a wide range from meat to pharma storage. Every project starts with thermodynamic load analysis.">
+         42 dansite PU sandviç panel sistemiyle modüler inşa edilen soğuk odalarımız; et deposundan ilaç deposuna, sebze muhafaza odasından derin donduruculara kadar geniş bir yelpazede hizmet verir. Her proje termodinamik yük analizi ile başlar.
+      </p>
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span class="tag">42 Dansite PU Panel</span>
+        <span class="tag">+5°C / -40°C</span>
+        <span class="tag">Modüler Genişleme</span>
+        <span class="tag">IoT Standart</span>
+      </div>
+
+      <!-- TEKNİK ŞEFFAFLIK -->
+      <div class="transparency">
+        <div class="flex items-center gap-2 mb-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.7" stroke-linecap="round" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <h4 class="font-bold text-sm text-zinc-200" data-tr="Teknik Şeffaflık" data-en="Technical Transparency">Teknik Şeffaflık</h4>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Panel" data-en="Panel">Panel</span>
+          <span class="spec-val" data-tr="42 dansite poliüretan sandviç (Avrupa standartlarında, 80–200mm)" data-en="42 density polyurethane sandwich (European standard, 80–200mm)">42 dansite poliüretan sandviç (Avrupa standartlarında, 80–200mm)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Kompresör" data-en="Compressor">Kompresör</span>
+          <span class="spec-val" data-tr="Bütçenize ve kapasitenize göre seçilir. Marka/model teklifte sunulur." data-en="Selected per budget and capacity. Brand/model presented in quote.">Bütçenize ve kapasitenize göre seçilir. Marka/model teklifte sunulur.</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Soğutucu gaz" data-en="Refrigerant">Soğutucu gaz</span>
+          <span class="spec-val" data-tr="R448A (düşük GWP) veya R290 (doğal/yeşil) — uygulamaya göre" data-en="R448A (low GWP) or R290 (natural/green) — application based">R448A (düşük GWP) veya R290 (doğal/yeşil) — uygulamaya göre</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="IoT sensör" data-en="IoT sensor">IoT sensör</span>
+          <span class="spec-val">±0.1°C, 7/24 izleme, HACCP veri kaydı</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Kurulum süresi" data-en="Install time">Kurulum süresi</span>
+          <span class="spec-val tabular">3–14 gün (kapasiteye göre)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 2: MOBİL SOĞUTMA KONTEYNERİ ▼▼▼ -->
+  <div id="mobil" class="svc-card" style="border-color:rgba(59,130,246,0.25)">
+    <div class="svc-card-head" style="background:linear-gradient(135deg,rgba(59,130,246,0.05),transparent)">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big" style="background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.35)">
+          <svg viewBox="0 0 24 24"><rect x="1" y="8" width="22" height="10" rx="2"/><path d="M5 18v2m14-2v2M7 8V5a1 1 0 011-1h8a1 1 0 011 1v3"/><circle cx="7" cy="18" r="1" fill="#3b82f6" stroke="none"/><circle cx="17" cy="18" r="1" fill="#3b82f6" stroke="none"/></svg>
+        </div>
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="text-xl font-bold tracking-tight" data-tr="Mobil Soğutma Konteyneri" data-en="Mobile Cooling Container">Mobil Soğutma Konteyneri</h3>
+            <span class="tag tag-green" data-tr="Öne Çıkan" data-en="Featured">⭐ Öne Çıkan</span>
+          </div>
+          <p class="text-zinc-400 text-sm" data-tr="10ft / 20ft / 40ft konteyner dönüşümleri. Tarla başından limana." data-en="10ft / 20ft / 40ft container conversions. From farm to port.">10ft / 20ft / 40ft konteyner dönüşümleri. Tarla başından limana.</p>
+        </div>
+        <a href="cozumler.html#yatirim" class="flex-shrink-0 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Yatırım Analizi" data-en="ROI Analysis">Yatırım Analizi</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4"
+         data-tr="Çiftçinin tarla başında hasat ettiği ürün, bozulmadan pazara veya ihracata ulaşabilir. 10ft, 20ft veya 40ft standart konteynerleri tam teşekküllü soğuk depoya dönüştürüyoruz: 42 dansite PU panel iç yalıtım, kompresör grubu, IoT sensör ve güneş enerjisi opsiyonu ile. İhtiyaç değiştiğinde konteyner standart TIR ile taşınır."
+         data-en="Produce harvested at field can reach market without spoiling. We convert standard 10ft, 20ft or 40ft containers into fully-equipped cold storage: 42 density PU insulation, compressor unit, IoT sensors and solar option. When needs change, the container moves with a standard truck.">
+         Çiftçinin tarla başında hasat ettiği ürün, bozulmadan pazara veya ihracata ulaşabilir. 10ft, 20ft veya 40ft standart konteynerleri tam teşekküllü soğuk depoya dönüştürüyoruz: 42 dansite PU panel iç yalıtım, kompresör grubu, IoT sensör ve güneş enerjisi opsiyonu ile.
+      </p>
+
+      <!-- 3 BOYUT KARTI -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <div class="bg-[#0d0e10] rounded-xl p-4 border border-[#1f2126]">
+          <div class="text-2xl font-extrabold text-[#3b82f6] tabular mb-1">10ft</div>
+          <div class="text-xs text-zinc-500 mb-2" data-tr="Kompakt çözüm" data-en="Compact solution">Kompakt çözüm</div>
+          <div class="text-xs text-zinc-400 leading-relaxed" data-tr="Küçük çiftlik, dükkân arkası, butik üretim için. Tek faz elektrikle çalışabilir." data-en="Small farm, shop back room, boutique production. Can run on single-phase power.">Küçük çiftlik, dükkân arkası, butik üretim. Tek faz elektrik yeterli.</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-4 border border-[#1f2126]">
+          <div class="text-2xl font-extrabold text-[#3b82f6] tabular mb-1">20ft</div>
+          <div class="text-xs text-zinc-500 mb-2" data-tr="Standart seçim" data-en="Standard choice">Standart seçim</div>
+          <div class="text-xs text-zinc-400 leading-relaxed" data-tr="Orta ölçek tarla, balıkçı, perakende ek kapasite. Trans portu kolay, kurulum hızlı." data-en="Medium-scale field, fishery, retail extra capacity. Easy transport, fast install.">Orta ölçek tarla, balıkçı, perakende ek kapasite. Transport kolay.</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-4 border border-[#1f2126]">
+          <div class="text-2xl font-extrabold text-[#3b82f6] tabular mb-1">40ft</div>
+          <div class="text-xs text-zinc-500 mb-2" data-tr="Büyük kapasite" data-en="Large capacity">Büyük kapasite</div>
+          <div class="text-xs text-zinc-400 leading-relaxed" data-tr="Kooperatif, ihracat öncesi bekleme alanı, fabrika ek kapasite. Bölme opsiyonel." data-en="Cooperative, pre-export holding, factory extra capacity. Partitioning optional.">Kooperatif, ihracat öncesi bekleme, fabrika ek kapasite.</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span class="tag">Plug & Play</span>
+        <span class="tag tag-green" data-tr="Güneş Enerjisi Opsiyon" data-en="Solar Option">Güneş Enerjisi Opsiyon</span>
+        <span class="tag" data-tr="-25°C'ye kadar" data-en="Down to -25°C">-25°C'ye kadar</span>
+        <span class="tag">IoT Dahil</span>
+      </div>
+
+      <!-- TEKNİK ŞEFFAFLIK -->
+      <div class="transparency">
+        <div class="flex items-center gap-2 mb-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.7" stroke-linecap="round" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <h4 class="font-bold text-sm text-zinc-200" data-tr="Teknik Şeffaflık" data-en="Technical Transparency">Teknik Şeffaflık</h4>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Konteyner boyutları" data-en="Container sizes">Konteyner boyutları</span>
+          <span class="spec-val tabular">10ft · 20ft · 40ft</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="İç yalıtım" data-en="Inner insulation">İç yalıtım</span>
+          <span class="spec-val" data-tr="42 dansite PU sandviç panel, 100mm" data-en="42 density PU sandwich panel, 100mm">42 dansite PU sandviç panel, 100mm</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Sıcaklık aralığı" data-en="Temperature range">Sıcaklık aralığı</span>
+          <span class="spec-val tabular">+5°C / -25°C</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Enerji" data-en="Energy">Enerji</span>
+          <span class="spec-val" data-tr="Şebeke / Güneş hibrit / Tam off-grid" data-en="Grid / Solar hybrid / Full off-grid">Şebeke / Güneş hibrit / Tam off-grid</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Taşıma" data-en="Transport">Taşıma</span>
+          <span class="spec-val" data-tr="Standart TIR ile (özel iznine gerek yok)" data-en="Standard truck (no special permit needed)">Standart TIR ile (özel izin gerekmez)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key" data-tr="Kurulum süresi" data-en="Setup time">Kurulum süresi</span>
+          <span class="spec-val tabular">1–3 gün</span>
+        </div>
+      </div>
+
+      <div class="mt-4 text-center">
+        <a href="cozumler.html#yatirim" class="inline-flex items-center gap-2 text-[#3b82f6] text-sm font-semibold hover:gap-3 transition-all"
+           data-tr="Mobil konteyner yatırım analizini hesaplayın →" data-en="Calculate mobile container ROI →">
+           Mobil konteyner yatırım analizini hesaplayın →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 3: BLAST FREEZER ▼▼▼ -->
+  <div id="blast" class="svc-card">
+    <div class="svc-card-head">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M6.34 6.34l11.32 11.32M17.66 6.34L6.34 17.66"/><circle cx="12" cy="12" r="3" fill="rgba(59,130,246,.18)" stroke="#3b82f6"/></svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold mb-1 tracking-tight" data-tr="Blast Freezer / Şok Soğutma" data-en="Blast Freezer / Shock Cooling">Blast Freezer / Şok Soğutma</h3>
+          <p class="text-zinc-400 text-sm" data-tr="Gıdanın hücresel yapısını bozmadan dakikalar içinde derin dondurma." data-en="Deep freeze in minutes without disrupting food's cellular structure.">Gıdanın hücresel yapısını bozmadan dakikalar içinde derin dondurma.</p>
+        </div>
+        <a href="iletisim.html" class="flex-shrink-0 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4"
+         data-tr="Geleneksel dondurma yöntemlerinde saatler süren işlem büyük buz kristalleri oluşturur ve hücresel yapı zarar görür. Blast freezer ile ürün -40°C hava akımıyla dakikalar içinde dondurulur. Kalite kaybı sıfır, raf ömrü 3 kata kadar uzar."
+         data-en="Traditional freezing methods take hours and form large ice crystals damaging cellular structure. Blast freezer freezes products in minutes with -40°C airflow. Zero quality loss, shelf life extended up to 3x.">
+         Geleneksel dondurma yöntemlerinde saatler süren işlem büyük buz kristalleri oluşturur ve hücresel yapı zarar görür. Blast freezer ile ürün -40°C hava akımıyla dakikalar içinde dondurulur.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-[#3b82f6] tabular">90dk</div>
+          <div class="text-xs text-zinc-500" data-tr="Dondurma süresi" data-en="Freeze time">Dondurma süresi</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-[#3b82f6] tabular">-40°C</div>
+          <div class="text-xs text-zinc-500" data-tr="Ortam" data-en="Ambient">Ortam</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-[#3b82f6] tabular">3x</div>
+          <div class="text-xs text-zinc-500" data-tr="Raf ömrü" data-en="Shelf life">Raf ömrü</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-emerald-400 tabular">HACCP</div>
+          <div class="text-xs text-zinc-500" data-tr="Uyumlu" data-en="Compliant">Uyumlu</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag">Et / Balık / Şekerleme</span>
+        <span class="tag">Yüksek Hızlı Fan</span>
+        <span class="tag">Çok Kanallı Evaporatör</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 4: ENDÜSTRİYEL İKLİMLENDİRME (+15°C) ▼▼▼ -->
+  <div id="iklim" class="svc-card">
+    <div class="svc-card-head">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big">
+          <svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h12M4 18h12"/></svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold mb-1 tracking-tight" data-tr="Endüstriyel İklimlendirme (+15°C)" data-en="Industrial Climate Control (+15°C)">Endüstriyel İklimlendirme (+15°C)</h3>
+          <p class="text-zinc-400 text-sm" data-tr="Çikolata, kuruyemiş, makarna, tekstil gibi +15°C ortam isteyen üretim için iklim kontrolü." data-en="Climate control for production needing +15°C — chocolate, nuts, pasta, textile.">Çikolata, kuruyemiş, makarna, tekstil gibi +15°C ortam isteyen üretim için iklim kontrolü.</p>
+        </div>
+        <a href="iletisim.html" class="flex-shrink-0 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4"
+         data-tr="Soğuk oda demek her zaman -18°C demek değildir. Çikolata, kuruyemiş, çikolata kaplama hatları, makarna kurutma, tekstil üretimi gibi pek çok endüstri +10°C — +20°C aralığında sabit nem ve sıcaklık ister. Bu hizmetimizle üretim bandınızın iklimini ürünün ihtiyacına göre tasarlıyoruz."
+         data-en="Cold room doesn't always mean -18°C. Many industries — chocolate, nuts, chocolate coating lines, pasta drying, textile production — need stable humidity and temperature in +10°C to +20°C range. We design your production line's climate to your product's needs.">
+         Soğuk oda demek her zaman -18°C demek değildir. Çikolata, kuruyemiş, çikolata kaplama hatları, makarna kurutma, tekstil üretimi gibi pek çok endüstri +10°C — +20°C aralığında sabit nem ve sıcaklık ister.
+      </p>
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span class="tag">+10°C / +20°C</span>
+        <span class="tag" data-tr="Nem Kontrolü" data-en="Humidity Control">Nem Kontrolü</span>
+        <span class="tag" data-tr="Çikolata · Kuruyemiş · Tekstil" data-en="Chocolate · Nuts · Textile">Çikolata · Kuruyemiş · Tekstil</span>
+        <span class="tag">IoT İzleme</span>
+      </div>
+      <div class="transparency">
+        <div class="flex items-center gap-2 mb-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.7" stroke-linecap="round" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <h4 class="font-bold text-sm text-zinc-200" data-tr="Hangi Sektörler İçin?" data-en="For Which Industries?">Hangi Sektörler İçin?</h4>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-400">
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Çikolata üretim ve kaplama hatları" data-en="Chocolate production and coating lines">Çikolata üretim ve kaplama hatları</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Kuruyemiş kavurma ve paketleme" data-en="Nut roasting and packaging">Kuruyemiş kavurma ve paketleme</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Makarna ve kuru gıda kurutma" data-en="Pasta and dry food drying">Makarna ve kuru gıda kurutma</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Tekstil iplik ve dokuma alanları" data-en="Textile yarn and weaving areas">Tekstil iplik ve dokuma alanları</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Şarap ve içecek olgunlaştırma" data-en="Wine and beverage aging">Şarap ve içecek olgunlaştırma</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Veri merkezi ve sunucu odaları" data-en="Data centers and server rooms">Veri merkezi ve sunucu odaları</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════
+     KATEGORİ 2: ÖZEL ÇÖZÜMLER
+═════════════════════════════════════════════════════════════════ -->
+<div id="tab-ozel" class="tab-content">
+<section class="py-14 px-4">
+<div class="max-w-7xl mx-auto">
+  <div class="mb-8">
+    <div class="text-xs font-bold text-[#3b82f6] uppercase tracking-widest mb-2" data-tr="Kategori 02" data-en="Category 02">Kategori 02</div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-tr="Özel Çözümler" data-en="Specialized Solutions">Özel Çözümler</h2>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 5: MARKET VİTRİN DOLAPLARI ▼▼▼ -->
+  <div id="vitrin" class="svc-card">
+    <div class="svc-card-head">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold mb-1 tracking-tight" data-tr="Market Vitrin & Teşhir Dolapları" data-en="Market Display Cabinets">Market Vitrin & Teşhir Dolapları</h3>
+          <p class="text-zinc-400 text-sm" data-tr="Şarküteri, kasap, sebze-meyve ve dondurma vitrinleri — market zincirleri için anahtar teslim." data-en="Deli, butcher, produce and ice cream display cabinets — turnkey for retail chains.">Şarküteri, kasap, sebze-meyve ve dondurma vitrinleri — market zincirleri için anahtar teslim.</p>
+        </div>
+        <a href="iletisim.html" class="flex-shrink-0 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4"
+         data-tr="Market içi soğuk satış noktalarını tam kurguyla tasarlıyoruz: et-tavuk için açık vitrin, şarküteri için kapalı vitrin, sebze-meyve için ada tip soğutucu, dondurma kabinleri ve içecek dolapları. Mağaza dekorasyon dilinize uygun renk ve form seçenekleri sunarız. Çoklu lokasyon için merkezi IoT izleme paneli ile tüm vitrinler tek ekrandan yönetilir."
+         data-en="We design in-store cold sales points end-to-end: open displays for meat-poultry, closed display for deli, island coolers for produce, ice cream cabinets and beverage units. Color and form options to fit your store design. Central IoT panel for multi-location management.">
+         Market içi soğuk satış noktalarını tam kurguyla tasarlıyoruz: et-tavuk için açık vitrin, şarküteri için kapalı vitrin, sebze-meyve için ada tip soğutucu, dondurma kabinleri ve içecek dolapları.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-2xl mb-1">🥩</div>
+          <div class="text-xs font-semibold text-zinc-300" data-tr="Et / Şarküteri" data-en="Meat / Deli">Et / Şarküteri</div>
+          <div class="text-xs text-zinc-500 tabular mt-1">+2°C / +4°C</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-2xl mb-1">🥬</div>
+          <div class="text-xs font-semibold text-zinc-300" data-tr="Sebze / Meyve" data-en="Produce">Sebze / Meyve</div>
+          <div class="text-xs text-zinc-500 tabular mt-1">+4°C / +8°C</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-2xl mb-1">🍦</div>
+          <div class="text-xs font-semibold text-zinc-300" data-tr="Dondurma" data-en="Ice Cream">Dondurma</div>
+          <div class="text-xs text-zinc-500 tabular mt-1">-18°C / -25°C</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-2xl mb-1">🥤</div>
+          <div class="text-xs font-semibold text-zinc-300" data-tr="İçecek" data-en="Beverage">İçecek</div>
+          <div class="text-xs text-zinc-500 tabular mt-1">+2°C / +6°C</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag" data-tr="Açık / Kapalı Vitrin" data-en="Open / Closed Display">Açık / Kapalı Vitrin</span>
+        <span class="tag" data-tr="Ada Tip Soğutucu" data-en="Island Cooler">Ada Tip Soğutucu</span>
+        <span class="tag" data-tr="Merkezi IoT" data-en="Central IoT">Merkezi IoT</span>
+        <span class="tag" data-tr="Çoklu Lokasyon Yönetimi" data-en="Multi-Location Management">Çoklu Lokasyon Yönetimi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 6: TIBBİ ATIK GEÇİCİ DEPO ▼▼▼ -->
+  <div id="tibbi" class="svc-card" style="border-color:rgba(245,158,11,0.2)">
+    <div class="svc-card-head" style="background:linear-gradient(135deg,rgba(245,158,11,0.05),transparent)">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.25)">
+          <svg viewBox="0 0 24 24" stroke="#f59e0b">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3" fill="rgba(245,158,11,.2)"/>
+            <line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="text-xl font-bold tracking-tight" data-tr="Tıbbi Atık Soğuk Geçici Depo" data-en="Medical Waste Cold Storage">Tıbbi Atık Soğuk Geçici Depo</h3>
+            <span class="tag tag-amber" data-tr="Mevzuat Uyumlu" data-en="Regulation Compliant">Mevzuat Uyumlu</span>
+          </div>
+          <p class="text-zinc-400 text-sm" data-tr="Hastane, klinik ve laboratuvarlar için +4°C altı IoT izlemeli geçici atık depolama çözümleri." data-en="+4°C IoT-monitored temporary waste storage for hospitals, clinics and laboratories.">Hastane, klinik ve laboratuvarlar için +4°C altı IoT izlemeli geçici atık depolama çözümleri.</p>
+        </div>
+        <a href="iletisim.html" class="flex-shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4"
+         data-tr="Tıbbi Atıkların Kontrolü Yönetmeliği gereğince hastaneler ve sağlık kuruluşları, tıbbi atıklarını lisanslı bertaraf firması alıncaya kadar belirli koşullarda muhafaza etmek zorundadır. Soğutmasız depolarda yazın 24–48 saat geçemeyen bekleme süresi, +4°C altı soğutmalı geçici depolarda bir haftaya kadar uzatılabilir. NexFrigo bu kritik altyapıyı mevzuat eksiksiz uyumlu şekilde tasarlar."
+         data-en="Per Medical Waste Control Regulation, hospitals and health institutions must store medical waste in specific conditions until licensed disposal pickup. The 24–48 hour limit (summer, unrefrigerated) extends to a week in +4°C cooled temporary storage. NexFrigo designs this critical infrastructure fully compliant with regulation.">
+         Tıbbi Atıkların Kontrolü Yönetmeliği gereğince hastaneler ve sağlık kuruluşları, tıbbi atıklarını lisanslı bertaraf firması alıncaya kadar belirli koşullarda muhafaza etmek zorundadır. Soğutmasız depolarda yazın 24–48 saat geçemeyen bekleme süresi, +4°C altı soğutmalı geçici depolarda bir haftaya kadar uzatılabilir.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-amber-400 tabular">+4°C</div>
+          <div class="text-xs text-zinc-500" data-tr="Hedef altı" data-en="Below target">Hedef altı</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-amber-400 tabular">1 hafta</div>
+          <div class="text-xs text-zinc-500" data-tr="Bekleme süresi" data-en="Hold time">Bekleme süresi</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-amber-400 tabular">7/24</div>
+          <div class="text-xs text-zinc-500" data-tr="IoT izleme" data-en="IoT monitoring">IoT izleme</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-3 text-center border border-[#1f2126]">
+          <div class="text-xl font-extrabold text-amber-400 tabular">SMS</div>
+          <div class="text-xs text-zinc-500" data-tr="Alarm bildirimi" data-en="Alarm notification">Alarm bildirimi</div>
+        </div>
+      </div>
+
+      <!-- MEVZUAT KUTUSU -->
+      <div class="legal-box">
+        <div class="flex items-start gap-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round" class="w-5 h-5 flex-shrink-0 mt-0.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+          <div>
+            <div class="font-bold text-sm text-amber-400 mb-2" data-tr="Mevzuat Referansı" data-en="Regulatory Reference">Mevzuat Referansı</div>
+            <p class="text-zinc-400 text-xs leading-relaxed mb-2"
+               data-tr="Tıbbi Atıkların Kontrolü Yönetmeliği (R.G. 25.01.2017 / 29959) Madde 12 — Tıbbi atıklar tıbbi atık işleme tesisine taşınmadan önce 48 saatten fazla olmamak üzere geçici depoda bekletilebilir. Bekleme süresi, depo içindeki sıcaklığın +4°C altında olması koşuluyla bir haftaya kadar uzatılabilir."
+               data-en="Medical Waste Control Regulation (Official Gazette 25.01.2017 / 29959) Article 12 — Medical waste may be held in temporary storage for up to 48 hours before transport to processing facility. Hold time may be extended to one week provided storage temperature stays below +4°C.">
+               Tıbbi Atıkların Kontrolü Yönetmeliği (R.G. 25.01.2017 / 29959) Madde 12 — Tıbbi atıklar tıbbi atık işleme tesisine taşınmadan önce 48 saatten fazla olmamak üzere geçici depoda bekletilebilir. Bekleme süresi, depo içindeki sıcaklığın +4°C altında olması koşuluyla bir haftaya kadar uzatılabilir.
+            </p>
+            <p class="text-zinc-500 text-xs leading-relaxed"
+               data-tr="NexFrigo IoT sıcaklık veri kayıtları, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı denetimlerinde kanıt niteliğindedir. Sapma anında SMS ve e-posta bildirimi otomatik gönderilir."
+               data-en="NexFrigo IoT temperature data records serve as audit evidence for Ministry of Environment, Urbanization and Climate Change. SMS and email notification sent automatically on deviation.">
+               NexFrigo IoT sıcaklık veri kayıtları, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı denetimlerinde kanıt niteliğindedir. Sapma anında SMS ve e-posta bildirimi otomatik gönderilir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="transparency mt-4">
+        <div class="flex items-center gap-2 mb-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.7" stroke-linecap="round" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <h4 class="font-bold text-sm text-zinc-200" data-tr="Hedef Kurumlar" data-en="Target Institutions">Hedef Kurumlar</h4>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-400">
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="20+ yataklı hastaneler (yasal yükümlülük)" data-en="20+ bed hospitals (legal requirement)">20+ yataklı hastaneler (yasal yükümlülük)</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Diyaliz merkezleri ve laboratuvarlar" data-en="Dialysis centers and labs">Diyaliz merkezleri ve laboratuvarlar</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="İlaç firmaları ve depoları" data-en="Pharma firms and warehouses">İlaç firmaları ve depoları</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Veteriner klinikleri" data-en="Veterinary clinics">Veteriner klinikleri</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Belediyeler (tıbbi atık taşıma)" data-en="Municipalities (medical waste transport)">Belediyeler (tıbbi atık taşıma)</span></div>
+          <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" class="w-3.5 h-3.5"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Aile sağlığı merkezleri (konteyner tipi)" data-en="Family health centers (container type)">Aile sağlığı merkezleri (konteyner tipi)</span></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="tag tag-amber" data-tr="DİKKAT TIBBİ ATIK işaretli" data-en="Marked CAUTION MEDICAL WASTE">"DİKKAT TIBBİ ATIK" işaretli</span>
+        <span class="tag tag-amber" data-tr="Beton zemin · Kilitlenebilir" data-en="Concrete floor · Lockable">Beton zemin · Kilitlenebilir</span>
+        <span class="tag tag-amber" data-tr="Dezenfekte edilebilir yüzey" data-en="Disinfectable surface">Dezenfekte edilebilir yüzey</span>
+        <span class="tag tag-amber" data-tr="Çevre Bakanlığı denetim kaydı" data-en="Ministry of Environment audit log">Çevre Bakanlığı denetim kaydı</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════
+     KATEGORİ 3: DİJİTAL & DESTEK
+═════════════════════════════════════════════════════════════════ -->
+<div id="tab-dijital" class="tab-content">
+<section class="py-14 px-4">
+<div class="max-w-7xl mx-auto">
+  <div class="mb-8">
+    <div class="text-xs font-bold text-[#3b82f6] uppercase tracking-widest mb-2" data-tr="Kategori 03" data-en="Category 03">Kategori 03</div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-tr="Dijital & Destek" data-en="Digital & Support">Dijital & Destek</h2>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 7: IOT İZLEME ▼▼▼ -->
+  <div id="iot" class="svc-card">
+    <div class="svc-card-head">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big">
+          <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1" fill="#3b82f6" stroke="none"/></svg>
+        </div>
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="text-xl font-bold tracking-tight" data-tr="IoT Uzaktan İzleme Sistemi" data-en="IoT Remote Monitoring System">IoT Uzaktan İzleme Sistemi</h3>
+            <span class="tag" data-tr="Her Kurulumda Standart" data-en="Standard in Every Install">Her Kurulumda Standart</span>
+          </div>
+          <p class="text-zinc-400 text-sm" data-tr="Tüm soğuk altyapınız telefonunuzda. Sıcaklık, nem, enerji, kapı — anlık ve HACCP kayıtlı." data-en="All your cold infrastructure on your phone. Temperature, humidity, energy, door — real-time and HACCP logged.">Tüm soğuk altyapınız telefonunuzda. Sıcaklık, nem, enerji, kapı — anlık ve HACCP kayıtlı.</p>
+        </div>
+        <a href="cozumler.html#yazilim" class="flex-shrink-0 border border-[#3b82f6] text-[#3b82f6] hover:bg-[#3b82f6] hover:text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition whitespace-nowrap" data-tr="Yazılımı Gör" data-en="See Software">Yazılımı Gör</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-[#0d0e10] rounded-xl p-4 border border-[#1f2126]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.7" stroke-linecap="round" class="w-7 h-7 mb-3"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg>
+          <div class="font-bold text-sm text-zinc-200 mb-1" data-tr="Sıcaklık & Nem" data-en="Temperature & Humidity">Sıcaklık & Nem</div>
+          <div class="text-xs text-zinc-500" data-tr="±0.1°C hassasiyet, anlık veri" data-en="±0.1°C precision, real-time">±0.1°C hassasiyet, anlık veri</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-4 border border-[#1f2126]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round" class="w-7 h-7 mb-3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <div class="font-bold text-sm text-zinc-200 mb-1" data-tr="Enerji İzleme" data-en="Energy Monitoring">Enerji İzleme</div>
+          <div class="text-xs text-zinc-500" data-tr="Anormal çekim arıza öncesi uyarır" data-en="Abnormal draw warns before failure">Anormal çekim arıza öncesi uyarır</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-4 border border-[#1f2126]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.7" stroke-linecap="round" class="w-7 h-7 mb-3"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>
+          <div class="font-bold text-sm text-zinc-200 mb-1" data-tr="Kapı & Erişim" data-en="Door & Access">Kapı & Erişim</div>
+          <div class="text-xs text-zinc-500" data-tr="Süre aşılırsa SMS + e-posta uyarı" data-en="SMS + email if duration exceeded">Süre aşılırsa SMS + e-posta uyarı</div>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-4 border border-[#1f2126]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.7" stroke-linecap="round" class="w-7 h-7 mb-3"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div class="font-bold text-sm text-zinc-200 mb-1" data-tr="HACCP Kaydı" data-en="HACCP Logging">HACCP Kaydı</div>
+          <div class="text-xs text-zinc-500" data-tr="Denetimde tek tıkla PDF rapor" data-en="One-click PDF report at audit">Denetimde tek tıkla PDF rapor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 8: BAKIM & SERVİS ▼▼▼ -->
+  <div id="bakim" class="svc-card">
+    <div class="svc-card-head">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-xl font-bold mb-1 tracking-tight" data-tr="Bakım & Servis Sözleşmesi" data-en="Maintenance & Service Contract">Bakım & Servis Sözleşmesi</h3>
+          <p class="text-zinc-400 text-sm" data-tr="Kurulum bittikten sonra ilişkimiz bitmez. Sisteminiz bizim sorumluluğumuzda." data-en="Our relationship doesn't end after installation. Your system is our responsibility.">Kurulum bittikten sonra ilişkimiz bitmez. Sisteminiz bizim sorumluluğumuzda.</p>
+        </div>
+        <a href="iletisim.html" class="flex-shrink-0 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Sözleşme Al" data-en="Get Contract">Sözleşme Al</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-[#0d0e10] rounded-xl p-5 border border-[#1f2126]">
+          <div class="font-bold text-sm text-zinc-200 mb-3" data-tr="Temel" data-en="Basic">Temel</div>
+          <ul class="space-y-1.5 text-xs text-zinc-400">
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Yılda 2 periyodik bakım" data-en="2 annual maintenance">Yılda 2 periyodik bakım</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Soğutucu gaz kontrolü" data-en="Refrigerant check">Soğutucu gaz kontrolü</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Filtre temizliği" data-en="Filter cleaning">Filtre temizliği</span></li>
+            <li class="flex items-center gap-2"><span class="text-zinc-600">✗</span><span class="text-zinc-600" data-tr="7/24 acil müdahale" data-en="24/7 emergency">7/24 acil müdahale</span></li>
+          </ul>
+        </div>
+        <div class="bg-blue-500/5 rounded-xl p-5 border border-blue-500/25">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="font-bold text-sm text-zinc-200" data-tr="Tam Koruma" data-en="Full Protection">Tam Koruma</div>
+            <span class="text-xs bg-[#3b82f6] text-white px-2 py-0.5 rounded-md font-bold" data-tr="Önerilen" data-en="Recommended">Önerilen</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-zinc-400">
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Yılda 4 periyodik bakım" data-en="4 annual maintenance">Yılda 4 periyodik bakım</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Kompresör yağ analizi" data-en="Compressor oil analysis">Kompresör yağ analizi</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Soğutucu gaz takibi" data-en="Refrigerant monitoring">Soğutucu gaz takibi</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="7/24 acil müdahale" data-en="24/7 emergency">7/24 acil müdahale</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="IoT uyarı önceliği" data-en="IoT alert priority">IoT uyarı önceliği</span></li>
+          </ul>
+        </div>
+        <div class="bg-[#0d0e10] rounded-xl p-5 border border-[#1f2126]">
+          <div class="font-bold text-sm text-zinc-200 mb-3" data-tr="Kurumsal" data-en="Corporate">Kurumsal</div>
+          <ul class="space-y-1.5 text-xs text-zinc-400">
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Sınırsız periyodik bakım" data-en="Unlimited maintenance">Sınırsız periyodik bakım</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="7/24 öncelikli müdahale" data-en="24/7 priority response">7/24 öncelikli müdahale</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Yedek parça stoğu" data-en="Spare parts stock">Yedek parça stoğu</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Özel hesap yöneticisi" data-en="Dedicated account manager">Özel hesap yöneticisi</span></li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-tr="Çoklu lokasyon yönetimi" data-en="Multi-location management">Çoklu lokasyon yönetimi</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼▼▼ HİZMET 9: AKILLI DEPO YAZILIMI ▼▼▼ -->
+  <div id="yazilim" class="svc-card" style="opacity:0.85">
+    <div class="svc-card-head">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="svc-ico-big">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h3 class="text-xl font-bold tracking-tight" data-tr="Akıllı Depo Yazılımı" data-en="Smart Warehouse Software">Akıllı Depo Yazılımı</h3>
+            <span class="tag tag-amber" data-tr="Yakında / Beta" data-en="Coming Soon / Beta">Yakında / Beta</span>
+          </div>
+          <p class="text-zinc-400 text-sm" data-tr="Mevcut soğuk odanızı akıllı, takip edilebilir ve raporlanabilir depoya dönüştürün." data-en="Transform your existing cold room into a smart, trackable warehouse.">Mevcut soğuk odanızı akıllı, takip edilebilir ve raporlanabilir depoya dönüştürün.</p>
+        </div>
+        <a href="cozumler.html#yazilim" class="flex-shrink-0 border border-zinc-700 hover:border-[#3b82f6] text-zinc-300 hover:text-[#3b82f6] text-sm font-semibold px-5 py-2.5 rounded-lg transition" data-tr="Detayları Gör" data-en="See Details">Detayları Gör</a>
+      </div>
+    </div>
+    <div class="svc-card-body">
+      <p class="text-zinc-400 text-sm leading-relaxed mb-3"
+         data-tr="Tek yazılım, tek barkod okuyucu. Telefon, tablet veya duvara monte ekranda çalışır. Ürün giriş-çıkış takibi, FIFO sıralaması, son kullanım tarihi uyarısı ve HACCP otomatik raporlama."
+         data-en="One software, one barcode reader. Works on phone, tablet or wall-mounted screen. Product in-out tracking, FIFO ordering, expiry alerts and automatic HACCP reporting.">
+         Tek yazılım, tek barkod okuyucu. Telefon, tablet veya duvara monte ekranda çalışır.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag">Barkod / QR</span>
+        <span class="tag" data-tr="Telefon / Tablet / TV" data-en="Phone / Tablet / TV">Telefon / Tablet / TV</span>
+        <span class="tag">FIFO Otomatik</span>
+        <span class="tag">HACCP PDF</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CTA
+═══════════════════════════════════════════════════════════ -->
+<section class="py-16 px-4 bg-[#0d0e10]">
+<div class="max-w-3xl mx-auto text-center">
+  <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">
+    <span data-tr="Hangi Hizmet Sizin İçin? " data-en="Which Service Suits You? ">Hangi Hizmet Sizin İçin? </span>
+    <span class="text-[#3b82f6]" data-tr="Birlikte Bulalım" data-en="Let's Find Out">Birlikte Bulalım</span>
+  </h2>
+  <p class="text-zinc-400 text-base mb-8" data-tr="Ücretsiz saha keşfi ve teknik danışmanlık için iletişime geçin." data-en="Contact us for free site visit and technical consulting.">Ücretsiz saha keşfi ve teknik danışmanlık için iletişime geçin.</p>
+  <div class="flex flex-col sm:flex-row justify-center gap-4">
+    <a href="iletisim.html" class="bg-[#3b82f6] hover:bg-[#1d4ed8] text-white font-semibold px-8 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+      <span data-tr="Teklif Al" data-en="Get Quote">Teklif Al</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-4 h-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <a href="tel:+905383627763" class="border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-semibold px-8 py-3.5 rounded-xl transition text-center tabular">+90 538 362 77 63</a>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0d0e10] text-slate-300 pt-12 border-t border-[#1f2126]/80">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+  <div class="sm:col-span-2 lg:col-span-1 space-y-5">
+    <div class="flex items-center gap-3">
+      <img src="nexfrigo-logo.png" alt="NexFrigo" class="h-9 w-auto object-contain">
+      <div class="leading-tight">
+        <div class="text-xl font-extrabold tracking-tight"><span class="text-[#3b82f6]">NEX</span><span class="text-white">FRIGO</span></div>
+        <div class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mt-0.5">Industrial Cold Systems</div>
+      </div>
+    </div>
+    <p class="text-sm text-slate-400 leading-relaxed"
+       data-tr="Endüstriyel soğutma ve akıllı soğuk zincir çözümleri. Türkiye'den dünyaya anahtar teslim mühendislik."
+       data-en="Industrial refrigeration and smart cold chain solutions. Turnkey engineering from Turkey to the world.">
+       Endüstriyel soğutma ve akıllı soğuk zincir çözümleri. Türkiye'den dünyaya anahtar teslim mühendislik.
+    </p>
+  </div>
+  <div>
+    <h3 class="text-white text-xs font-bold mb-5 tracking-widest uppercase border-l-2 border-[#3b82f6] pl-3" data-tr="Hizmetler" data-en="Services">Hizmetler</h3>
+    <ul class="space-y-3 text-sm">
+      <li><a href="#sogutma" onclick="switchTab('sogutma')" class="text-slate-400 hover:text-[#3b82f6] transition-colors" data-tr="Soğutma Sistemleri" data-en="Cooling Systems">Soğutma Sistemleri</a></li>
+      <li><a href="#ozel" onclick="switchTab('ozel')" class="text-slate-400 hover:text-[#3b82f6] transition-colors" data-tr="Özel Çözümler" data-en="Specialized">Özel Çözümler</a></li>
+      <li><a href="#dijital" onclick="switchTab('dijital')" class="text-slate-400 hover:text-[#3b82f6] transition-colors" data-tr="Dijital & Destek" data-en="Digital & Support">Dijital & Destek</a></li>
+      <li><a href="cozumler.html#yatirim" class="text-slate-400 hover:text-[#3b82f6] transition-colors" data-tr="Yatırım Analizi" data-en="ROI Analysis">Yatırım Analizi</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3 class="text-white text-xs font-bold mb-5 tracking-widest uppercase border-l-2 border-[#3b82f6] pl-3" data-tr="Kurumsal" data-en="Corporate">Kurumsal</h3>
+    <ul class="space-y-3 text-sm">
+      <li><a href="hakkimizda.html" class="text-slate-400 hover:text-[#3b82f6] transition-colors" data-tr="Hakkımızda" data-en="About">Hakkımızda</a></li>
+      <li><a href="projeler.html" class="text-slate-400 hover:text-[#3b82f6] transition-colors" data-tr="Projeler" data-en="Projects">Projeler</a></li>
+      <li><a href="iletisim.html" class="text-slate-400 hover:text-[#3b82f6] transition-colors" data-tr="İletişim" data-en="Contact">İletişim</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3 class="text-white text-xs font-bold mb-5 tracking-widest uppercase border-l-2 border-[#3b82f6] pl-3" data-tr="İletişim" data-en="Contact">İletişim</h3>
+    <div class="space-y-3 text-sm">
+      <div class="flex items-center gap-2.5"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round" class="w-4 h-4 shrink-0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:+905383627763" class="text-slate-400 hover:text-[#3b82f6] tabular transition-colors">+90 538 362 77 63</a></div>
+      <div class="flex items-center gap-2.5"><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round" class="w-4 h-4 shrink-0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:info@nexfrigo.com" class="text-slate-400 hover:text-[#3b82f6] transition-colors">info@nexfrigo.com</a></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="bg-[#050607] border-t border-[#1a1b1e] py-5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <div class="flex items-center gap-2 opacity-35"><img src="nexfrigo-logo.png" alt="" class="h-4 w-auto"><span class="text-xs font-bold tracking-[0.2em] text-zinc-500">NEXFRIGO</span></div>
+    <p class="tabular text-xs text-zinc-700">© 2026 NexFrigo Industrial Cold Systems. Tüm hakları saklıdır.</p>
+  </div>
+</div>
+</footer>
+
+<!-- WA -->
+<a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center bg-emerald-600 text-white h-14 px-4 rounded-full shadow-[0_0_24px_rgba(5,150,105,.35)] hover:bg-emerald-500 transition-all duration-300 group overflow-hidden">
+  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-3 transition-all duration-500 text-sm font-semibold whitespace-nowrap" data-tr="Hızlı Proje Hattı" data-en="Quick Project Line">Hızlı Proje Hattı</span>
+</a>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-5 h-5 text-zinc-300"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<script>
+let lang = localStorage.getItem('nf_lang') || 'tr';
+function updateLang() {
+  document.querySelectorAll('[data-tr]').forEach(el => {
+    const v = el.getAttribute(lang === 'en' ? 'data-en' : 'data-tr');
+    if (v) el.textContent = v;
+  });
+  ['langBtn', 'langBtnMob'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.textContent = lang === 'tr' ? 'EN' : 'TR';
+  });
+  document.documentElement.lang = lang;
+}
+function toggleLang() { lang = lang === 'tr' ? 'en' : 'tr'; localStorage.setItem('nf_lang', lang); updateLang(); }
+window.addEventListener('DOMContentLoaded', () => {
+  updateLang();
+  // Hash varsa o sekmeyi aç
+  const hash = location.hash.replace('#', '');
+  if (['ozel','dijital'].includes(hash)) switchTab(hash);
+});
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+window.addEventListener('scroll', () => document.getElementById('scrollTop').classList.toggle('vis', scrollY > 400));
+
+/* Sekme değiştirme */
+function switchTab(cat, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const content = document.getElementById('tab-' + cat);
+  if (content) content.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    const tabBtn = document.querySelector(`.tab-btn[data-tab="${cat}"]`);
+    if (tabBtn) tabBtn.classList.add('active');
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakkımızda — NexFrigo | Endüstriyel Soğuk Zincir Mühendisliği</title>
+  <meta name="description" content="NexFrigo'nun mühendislik felsefesi, vizyon, misyon ve kalite yol haritası. Türkiye'nin soğuk zincir mühendislik firması.">
+  <meta name="author" content="NexFrigo">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nexfrigo.com/hakkimizda.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nexfrigo.com/hakkimizda.html">
+  <meta property="og:title" content="Hakkımızda — NexFrigo | Endüstriyel Soğuk Zincir">
+  <meta property="og:description" content="Soğuk zincir mühendisliğinde güvenilir çözüm ortağı. Mühendislik felsefesi ve kalite yolculuğumuz.">
+  <meta property="og:image" content="https://nexfrigo.com/nexfrigo-logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="nexfrigo-logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="nexfrigo-logo.png">
+  <link rel="shortcut icon" href="nexfrigo-logo.png">
+  <link rel="apple-touch-icon" href="nexfrigo-logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--brand:#3b82f6;--brand-dark:#1d4ed8;--brand-light:#60a5fa;--bg:#08090a;--bg-2:#0d0e10;--bg-3:#111316;--border:#1f2126;--border-soft:#1a1c1f;--text:#f0f2f5;--text-mute:#a1a1aa;--text-dim:#6b7280}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:'cv11','ss01';background:var(--bg);color:var(--text);line-height:1.6}
+    h1,h2,h3,h4{letter-spacing:-0.02em}
+    .tabular{font-variant-numeric:tabular-nums}
+    nav{position:sticky;top:0;z-index:50;background:rgba(8,9,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .hero-bg{background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(59,130,246,0.13) 0%,transparent 70%),radial-gradient(ellipse 35% 40% at 88% 55%,rgba(16,185,129,0.06) 0%,transparent 60%),var(--bg)}
+    .card{background:var(--bg-3);border:1px solid var(--border);border-radius:16px}
+    .card-hover{transition:border-color .25s,transform .25s}
+    .card-hover:hover{border-color:rgba(59,130,246,.3);transform:translateY(-3px)}
+
+    /* MARQUEE */
+    .marquee-wrapper{overflow:hidden;position:relative;cursor:grab;user-select:none;-webkit-user-select:none}
+    .marquee-wrapper.dragging{cursor:grabbing}
+    .marquee-wrapper::before,.marquee-wrapper::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none}
+    .marquee-wrapper::before{left:0;background:linear-gradient(to right,var(--bg-2),transparent)}
+    .marquee-wrapper::after{right:0;background:linear-gradient(to left,var(--bg-2),transparent)}
+    .marquee-track{display:flex;width:max-content}
+    .cert-chip{display:inline-flex;align-items:center;gap:10px;background:var(--bg-3);border:1px solid var(--border);border-radius:99px;padding:.5rem 1.2rem;white-space:nowrap;margin:0 8px;transition:border-color .2s;flex-shrink:0}
+    .cert-chip:hover{border-color:rgba(59,130,246,.35)}
+    .badge-prep{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.22);color:#f59e0b;border-radius:99px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;white-space:nowrap}
+    .badge-next{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);color:#a78bfa;border-radius:99px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;white-space:nowrap}
+    .badge-road{background:rgba(107,114,128,.1);border:1px solid rgba(107,114,128,.2);color:#6b7280;border-radius:99px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;white-space:nowrap}
+
+    /* CERT ROADMAP */
+    .cert-road{position:relative}
+    .cert-road::before{content:'';position:absolute;left:19px;top:28px;bottom:28px;width:2px;background:linear-gradient(180deg,rgba(59,130,246,.4) 0%,rgba(59,130,246,.06) 100%);border-radius:2px}
+    .cert-step{position:relative;padding-left:52px}
+    .cert-dot{position:absolute;left:10px;top:6px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .value-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cta-band{background:linear-gradient(135deg,rgba(29,78,216,.15) 0%,rgba(59,130,246,.08) 50%,transparent 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    footer{background:var(--bg-2);border-top:1px solid var(--border)}
+    .footer-link{color:var(--text-mute);font-size:.875rem;transition:color .2s}
+    .footer-link:hover{color:var(--text)}
+    .wa-btn{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;background:#25d366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s}
+    .wa-btn:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.5)}
+    #scrollTop{position:fixed;bottom:5rem;right:1.5rem;z-index:998;background:var(--bg-3);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer}
+    #scrollTop.visible{opacity:1;pointer-events:auto}
+    #mobileMenu{display:none}
+    #mobileMenu.open{display:block}
+    .fade-up{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+    .fade-up.visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0">
+        <img src="nexfrigo-logo.png" alt="NexFrigo" class="h-10 w-auto object-contain flex-shrink-0">
+        <div class="leading-tight">
+          <div class="font-extrabold text-lg tracking-tight"><span class="text-[#3b82f6]">NEX</span><span class="text-zinc-100">FRIGO</span></div>
+          <div class="text-[9px] uppercase tracking-[0.2em] text-zinc-500 mt-0.5 hidden sm:block">Industrial Cold Systems</div>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+        <a href="hakkimizda.html" class="text-zinc-100 border-b-2 border-[#3b82f6] pb-0.5" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+        <a href="hizmetler.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+        <a href="cozumler.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Çözümler" data-en="Solutions">Çözümler</a>
+        <a href="projeler.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="Projeler" data-en="Projects">Projeler</a>
+        <a href="iletisim.html" class="text-zinc-400 hover:text-zinc-100 transition" data-tr="İletişim" data-en="Contact">İletişim</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLang()" id="langBtn" class="hidden md:inline-flex text-xs font-bold text-zinc-400 hover:text-zinc-100 border border-zinc-700 hover:border-zinc-500 rounded-md px-2.5 py-1.5 transition">TR</button>
+        <a href="iletisim.html" class="hidden md:inline-flex items-center gap-1.5 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white text-sm font-semibold px-4 py-2 rounded-lg transition" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+        <button onclick="toggleMenu()" class="md:hidden text-zinc-400 hover:text-zinc-100 p-1.5" aria-label="Menü">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobileMenu" class="md:hidden border-t border-zinc-800 bg-[#08090a]">
+    <div class="px-4 py-4 flex flex-col gap-4 text-sm font-medium">
+      <a href="index.html" class="text-zinc-400" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+      <a href="hakkimizda.html" class="text-zinc-100 font-semibold" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+      <a href="hizmetler.html" class="text-zinc-400" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+      <a href="cozumler.html" class="text-zinc-400" data-tr="Çözümler" data-en="Solutions">Çözümler</a>
+      <a href="projeler.html" class="text-zinc-400" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="iletisim.html" class="text-zinc-400" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <div class="flex items-center gap-3 pt-2 border-t border-zinc-800">
+        <button onclick="toggleLang()" id="langBtnMob" class="text-xs font-bold text-zinc-400 border border-zinc-700 rounded-md px-2.5 py-1.5">TR</button>
+        <a href="iletisim.html" class="bg-[#3b82f6] text-white text-sm font-semibold px-4 py-2 rounded-lg" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg pt-20 pb-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-3xl fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-4 block" data-tr="Kurumsal" data-en="Corporate">Kurumsal</span>
+      <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-zinc-100 leading-tight mb-6">
+        <span data-tr="Soğuğu " data-en="Engineering ">Soğuğu </span><span class="text-[#3b82f6]" data-tr="Mühendislikle" data-en="the">Mühendislikle</span><br>
+        <span data-tr="Yönetiyoruz" data-en="Cold">Yönetiyoruz</span>
+      </h1>
+      <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mb-8" data-tr="NexFrigo; soğuk zincir mühendisliğini bilimsel titizlik ve sahaya özgü pratiklikle birleştiren, büyürken çevikliğinden taviz vermeyen bir Türkiye firmasıdır." data-en="NexFrigo is a Turkish company that combines cold chain engineering with scientific precision and field-specific practicality, growing without sacrificing agility.">NexFrigo; soğuk zincir mühendisliğini bilimsel titizlik ve sahaya özgü pratiklikle birleştiren, büyürken çevikliğinden taviz vermeyen bir Türkiye firmasıdır.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#felsefe" class="bg-[#3b82f6] hover:bg-[#1d4ed8] text-white font-semibold px-6 py-3 rounded-xl transition text-sm" data-tr="Mühendislik Felsefemiz" data-en="Our Engineering Philosophy">Mühendislik Felsefemiz</a>
+        <a href="iletisim.html" class="border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-semibold px-6 py-3 rounded-xl transition text-sm" data-tr="İletişime Geç" data-en="Get in Touch">İletişime Geç</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);" class="py-5">
+  <p class="text-xs font-bold uppercase tracking-widest text-zinc-500 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-4" data-tr="Kalite Yolculuğumuz — Hazırlık Aşamasındaki Sertifikalar" data-en="Our Quality Journey — Certifications in Preparation">Kalite Yolculuğumuz — Hazırlık Aşamasındaki Sertifikalar</p>
+  <div class="marquee-wrapper" id="marqueeWrapper">
+    <div class="marquee-track py-1" id="marqueeTrack">
+      <div class="cert-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-sm font-bold text-zinc-200">F-GAS</span><span class="badge-prep" data-tr="Hazırlanıyor" data-en="In Preparation">Hazırlanıyor</span></div>
+      <div class="cert-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-sm font-bold text-zinc-200">ISO 9001</span><span class="badge-prep" data-tr="Hazırlanıyor" data-en="In Preparation">Hazırlanıyor</span></div>
+      <div class="cert-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-sm font-bold text-zinc-300">HACCP</span><span class="badge-next" data-tr="Sıradaki Hedef" data-en="Next Target">Sıradaki Hedef</span></div>
+      <div class="cert-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-sm font-bold text-zinc-300">GDP</span><span class="badge-next" data-tr="Sıradaki Hedef" data-en="Next Target">Sıradaki Hedef</span></div>
+      <div class="cert-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-sm font-bold text-zinc-500">CE İşareti</span><span class="badge-road" data-tr="Yol Haritasında" data-en="On Roadmap">Yol Haritasında</span></div>
+      <div class="cert-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-sm font-bold text-zinc-500">ISO 14001</span><span class="badge-road" data-tr="Yol Haritasında" data-en="On Roadmap">Yol Haritasında</span></div>
+      <div class="cert-chip" style="border-style:dashed;border-color:rgba(59,130,246,.2)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="text-sm font-medium text-zinc-500" data-tr="Daha fazlası yolda…" data-en="More coming…">Daha fazlası yolda…</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÜHENDİSLİK FELSEFESİ -->
+<section id="felsefe" style="background:var(--bg);" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-14 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-3 block" data-tr="Vizyon & Misyon" data-en="Vision & Mission">Vizyon & Misyon</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100" data-tr="Mühendislik Felsefemiz" data-en="Our Engineering Philosophy">Mühendislik Felsefemiz</h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6 fade-up">
+      <div class="card p-8 card-hover" style="border-color:rgba(59,130,246,.2);background:linear-gradient(135deg,rgba(59,130,246,.05) 0%,var(--bg-3) 60%)">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-2" data-tr="Vizyon" data-en="Vision">Vizyon</div>
+        <h3 class="text-2xl font-extrabold text-zinc-100 tracking-tight mb-4" data-tr="Türkiye'nin Soğuk Zincir Lokomotifi" data-en="Turkey's Cold Chain Locomotive">Türkiye'nin Soğuk Zincir Lokomotifi</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed" data-tr="Yurt içinde soğuk zincir mühendisliğinin referans noktası olmak; Orta Doğu, Afrika ve Orta Asya pazarlarında tanınan, küresel tedarikçi ve çözüm ortaklarıyla yan yana duran bir marka inşa etmek." data-en="To be the reference point for cold chain engineering domestically; to build a brand recognized in the Middle East, Africa and Central Asia markets, standing alongside global suppliers and solution partners.">Yurt içinde soğuk zincir mühendisliğinin referans noktası olmak; Orta Doğu, Afrika ve Orta Asya pazarlarında tanınan, küresel tedarikçi ve çözüm ortaklarıyla yan yana duran bir marka inşa etmek.</p>
+      </div>
+      <div class="card p-8 card-hover" style="border-color:rgba(16,185,129,.15);background:linear-gradient(135deg,rgba(16,185,129,.05) 0%,var(--bg-3) 60%)">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="text-xs font-bold uppercase tracking-widest text-emerald-500 mb-2" data-tr="Misyon" data-en="Mission">Misyon</div>
+        <h3 class="text-2xl font-extrabold text-zinc-100 tracking-tight mb-4" data-tr="İhtiyaca Özel, Şeffaf Mühendislik" data-en="Custom, Transparent Engineering">İhtiyaca Özel, Şeffaf Mühendislik</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed" data-tr="Müşterinin ihtiyacını dinleyerek en uygun çözümü tasarlamak; panel yoğunluğu, soğutucu gaz ve bileşen kalitesini şeffaf biçimde paylaşmak ve kurulumdan bakıma tam destek sağlamak." data-en="Design the best solution by listening to the customer; share panel density, refrigerant and component quality transparently; provide full support from installation to maintenance.">Müşterinin ihtiyacını dinleyerek en uygun çözümü tasarlamak; panel yoğunluğu, soğutucu gaz ve bileşen kalitesini şeffaf biçimde paylaşmak ve kurulumdan bakıma tam destek sağlamak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEĞERLER -->
+<section style="background:var(--bg-2);border-top:1px solid var(--border);" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-12 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-3 block" data-tr="Çalışma Anlayışımız" data-en="Working Philosophy">Çalışma Anlayışımız</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100" data-tr="Sürdürülebilir Soğuk Zincir Değerlerimiz" data-en="Our Sustainable Cold Chain Values">Sürdürülebilir Soğuk Zincir Değerlerimiz</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 fade-up">
+      <div class="card card-hover p-6 flex gap-4"><div class="value-icon" style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><h3 class="font-bold text-base text-zinc-100 mb-1.5 tracking-tight" data-tr="Teknik Şeffaflık" data-en="Technical Transparency">Teknik Şeffaflık</h3><p class="text-xs text-zinc-400 leading-relaxed" data-tr="42 dansite PU sandviç panel, R448A veya R290 soğutucu gaz — teklifin her satırı açık ve sorgulanabilir." data-en="42 density PU sandwich panel, R448A or R290 refrigerant — every line of the quote open and verifiable.">42 dansite PU sandviç panel, R448A veya R290 soğutucu gaz — teklifin her satırı açık ve sorgulanabilir.</p></div></div>
+      <div class="card card-hover p-6 flex gap-4"><div class="value-icon" style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><h3 class="font-bold text-base text-zinc-100 mb-1.5 tracking-tight" data-tr="±0.1°C Hassasiyetle İzleme" data-en="±0.1°C Precision Monitoring">±0.1°C Hassasiyetle İzleme</h3><p class="text-xs text-zinc-400 leading-relaxed" data-tr="IoT sensörleriyle gerçek zamanlı takip. Alarm, çoklu lokasyon ve mevzuat uyumlu raporlama." data-en="Real-time tracking with IoT sensors. Alarm, multi-location and compliance reporting.">IoT sensörleriyle gerçek zamanlı takip. Alarm, çoklu lokasyon ve mevzuat uyumlu raporlama.</p></div></div>
+      <div class="card card-hover p-6 flex gap-4"><div class="value-icon" style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h3 class="font-bold text-base text-zinc-100 mb-1.5 tracking-tight" data-tr="Üretici Garantisi + Servis Güvencesi" data-en="Manufacturer Warranty + Service Assurance">Üretici Garantisi + Servis Güvencesi</h3><p class="text-xs text-zinc-400 leading-relaxed" data-tr="Kurulum sonrası periyodik bakım, arıza müdahalesi ve yedek parça desteği." data-en="Post-installation periodic maintenance, fault response and spare parts support.">Kurulum sonrası periyodik bakım, arıza müdahalesi ve yedek parça desteği.</p></div></div>
+      <div class="card card-hover p-6 flex gap-4"><div class="value-icon" style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.18)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M5 6V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2"/></svg></div><div><h3 class="font-bold text-base text-zinc-100 mb-1.5 tracking-tight" data-tr="Mobil & Kalıcı Çözüm Esnekliği" data-en="Mobile & Permanent Solution Flexibility">Mobil & Kalıcı Çözüm Esnekliği</h3><p class="text-xs text-zinc-400 leading-relaxed" data-tr="10ft–40ft konteynerden kalıcı soğuk odaya, sahadaki ihtiyaca göre şekillenen mimari." data-en="From 10ft–40ft containers to permanent cold rooms — architecture shaped by field needs.">10ft–40ft konteynerden kalıcı soğuk odaya, sahadaki ihtiyaca göre şekillenen mimari.</p></div></div>
+      <div class="card card-hover p-6 flex gap-4"><div class="value-icon" style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></div><div><h3 class="font-bold text-base text-zinc-100 mb-1.5 tracking-tight" data-tr="Yeşil Enerji Entegrasyonu" data-en="Green Energy Integration">Yeşil Enerji Entegrasyonu</h3><p class="text-xs text-zinc-400 leading-relaxed" data-tr="Güneş + batarya hibrit, R290 doğal gaz — soğuk zincirde karbon ayak izini minimuma indiriyoruz." data-en="Solar + battery hybrid, R290 natural gas — minimizing carbon footprint in cold chain.">Güneş + batarya hibrit, R290 doğal gaz — soğuk zincirde karbon ayak izini minimuma indiriyoruz.</p></div></div>
+      <div class="card card-hover p-6 flex gap-4"><div class="value-icon" style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.15)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><h3 class="font-bold text-base text-zinc-100 mb-1.5 tracking-tight" data-tr="Sektöre Özel Mevzuat Uyumu" data-en="Sector-Specific Regulatory Compliance">Sektöre Özel Mevzuat Uyumu</h3><p class="text-xs text-zinc-400 leading-relaxed" data-tr="Tıbbi atık, ilaç GDP, gıda HACCP — her sektörün yasal gerekliliklerini bilen mühendis kadrosu." data-en="Medical waste, pharma GDP, food HACCP — engineering team knowing each sector's legal requirements.">Tıbbi atık, ilaç GDP, gıda HACCP — her sektörün yasal gerekliliklerini bilen mühendis kadrosu.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERTİFİKA YOL HARİTASI -->
+<section style="background:var(--bg);" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-14 items-start">
+      <div class="fade-up">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-3 block" data-tr="Kalite Yolculuğu" data-en="Quality Journey">Kalite Yolculuğu</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100 mb-5" data-tr="Sertifikasyon Yol Haritamız" data-en="Our Certification Roadmap">Sertifikasyon Yol Haritamız</h2>
+        <p class="text-sm text-zinc-400 leading-relaxed mb-6" data-tr="Kalite belgelerini gerçek süreçleri tamamlayarak almayı hedefliyoruz. Aşağıdaki yol haritası hazırlandığımız sertifikaları göstermektedir — hiçbiri henüz tamamlanmamıştır. Şeffaflığımız gereği bunu açıkça belirtiyoruz." data-en="We aim to obtain quality certificates by completing real processes. The roadmap shows certifications we are preparing for — none completed yet. We state this clearly.">Kalite belgelerini gerçek süreçleri tamamlayarak almayı hedefliyoruz. Aşağıdaki yol haritası hazırlandığımız sertifikaları göstermektedir — hiçbiri henüz tamamlanmamıştır. Şeffaflığımız gereği bunu açıkça belirtiyoruz.</p>
+        <div class="p-4 rounded-xl flex items-start gap-3" style="background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" class="flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p class="text-xs text-zinc-400 leading-relaxed" data-tr="Sertifikasyon sürecimiz veya mevcut kalite prosedürlerimiz hakkında bilgi almak için iletişime geçin." data-en="Contact us to learn about our certification process or current quality procedures.">Sertifikasyon sürecimiz veya mevcut kalite prosedürlerimiz hakkında bilgi almak için iletişime geçin.</p>
+        </div>
+      </div>
+      <div class="cert-road space-y-4 fade-up">
+        <div class="cert-step"><div class="cert-dot" style="background:rgba(245,158,11,.15);border:2px solid #f59e0b"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3"><polyline points="12 6 12 12 16 14"/></svg></div><div class="card p-4 card-hover"><div class="flex items-start justify-between gap-3 mb-1.5"><h3 class="font-bold text-base text-zinc-100 tracking-tight">F-GAS Yetki Belgesi</h3><span class="badge-prep flex-shrink-0" data-tr="Hazırlanıyor" data-en="In Preparation">Hazırlanıyor</span></div><p class="text-xs text-zinc-400 leading-relaxed" data-tr="Florlu sera gazı içeren soğutma sistemleriyle çalışma yetkisi. Sektörün temel uyumluluk gerekliliği." data-en="Authorization to work with cooling systems containing fluorinated greenhouse gases.">Florlu sera gazı içeren soğutma sistemleriyle çalışma yetkisi. Sektörün temel uyumluluk gerekliliği.</p></div></div>
+        <div class="cert-step"><div class="cert-dot" style="background:rgba(245,158,11,.15);border:2px solid #f59e0b"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3"><polyline points="12 6 12 12 16 14"/></svg></div><div class="card p-4 card-hover"><div class="flex items-start justify-between gap-3 mb-1.5"><h3 class="font-bold text-base text-zinc-100 tracking-tight">ISO 9001 — Kalite Yönetim Sistemi</h3><span class="badge-prep flex-shrink-0" data-tr="Hazırlanıyor" data-en="In Preparation">Hazırlanıyor</span></div><p class="text-xs text-zinc-400 leading-relaxed" data-tr="Kurumsal süreçlerin belgelendiği, tutarlı hizmet kalitesinin güvence altına alındığı uluslararası standart." data-en="The international standard ensuring consistent service quality through documented corporate processes.">Kurumsal süreçlerin belgelendiği, tutarlı hizmet kalitesinin güvence altına alındığı uluslararası standart.</p></div></div>
+        <div class="cert-step"><div class="cert-dot" style="background:rgba(139,92,246,.12);border:2px solid rgba(139,92,246,.5)"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="3"><polyline points="12 6 12 12 16 14"/></svg></div><div class="card p-4 card-hover"><div class="flex items-start justify-between gap-3 mb-1.5"><h3 class="font-bold text-base text-zinc-200 tracking-tight">HACCP — Gıda Güvenliği</h3><span class="badge-next flex-shrink-0" data-tr="Sıradaki Hedef" data-en="Next Target">Sıradaki Hedef</span></div><p class="text-xs text-zinc-500 leading-relaxed" data-tr="Gıda sektöründe kritik kontrol noktaları analizi ve güvenlik yönetim sistemi." data-en="Critical control points analysis and safety management system in the food sector.">Gıda sektöründe kritik kontrol noktaları analizi ve güvenlik yönetim sistemi.</p></div></div>
+        <div class="cert-step"><div class="cert-dot" style="background:rgba(139,92,246,.12);border:2px solid rgba(139,92,246,.5)"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="3"><polyline points="12 6 12 12 16 14"/></svg></div><div class="card p-4 card-hover"><div class="flex items-start justify-between gap-3 mb-1.5"><h3 class="font-bold text-base text-zinc-200 tracking-tight">GDP — İyi Dağıtım Uygulamaları</h3><span class="badge-next flex-shrink-0" data-tr="Sıradaki Hedef" data-en="Next Target">Sıradaki Hedef</span></div><p class="text-xs text-zinc-500 leading-relaxed" data-tr="İlaç ve tıbbi ürün depolama ile taşımada AB standartlarına uyum. İlaç sektörü müşterilerimiz için öncelikli." data-en="EU standard compliance in pharmaceutical and medical product storage and transport.">İlaç ve tıbbi ürün depolama ile taşımada AB standartlarına uyum. İlaç sektörü müşterilerimiz için öncelikli.</p></div></div>
+        <div class="cert-step"><div class="cert-dot" style="background:var(--bg-3);border:2px solid var(--border)"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="3"><polyline points="12 6 12 12 16 14"/></svg></div><div class="card p-4"><div class="flex items-start justify-between gap-3 mb-1.5"><h3 class="font-bold text-base text-zinc-500 tracking-tight">CE İşareti & ISO 14001</h3><span class="badge-road flex-shrink-0" data-tr="Yol Haritasında" data-en="On Roadmap">Yol Haritasında</span></div><p class="text-xs text-zinc-600 leading-relaxed" data-tr="Avrupa pazarına yönelik CE belgesi ve çevre yönetim sistemi — ilerleyen aşamalarda hedeflenen sertifikalar." data-en="CE certificate for the European market and environmental management system — certifications targeted in later stages.">Avrupa pazarına yönelik CE belgesi ve çevre yönetim sistemi — ilerleyen aşamalarda hedeflenen sertifikalar.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEDEF PAZARLAR -->
+<section style="background:var(--bg-2);border-top:1px solid var(--border);" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-10 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#3b82f6] mb-3 block" data-tr="Büyüme Vizyonu" data-en="Growth Vision">Büyüme Vizyonu</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100 mb-3" data-tr="Hedef Pazarlar" data-en="Target Markets">Hedef Pazarlar</h2>
+      <p class="text-sm text-zinc-400 max-w-xl" data-tr="Türkiye pazarını güçlendirirken gözümüz sıradaki coğrafyalarda." data-en="While strengthening the Turkish market, our eyes are on the next geographies.">Türkiye pazarını güçlendirirken gözümüz sıradaki coğrafyalarda.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 fade-up">
+      <div class="card card-hover p-6" style="border-color:rgba(59,130,246,.25);background:linear-gradient(135deg,rgba(59,130,246,.06) 0%,var(--bg-3) 70%)"><div class="text-2xl mb-3">🇹🇷</div><div class="font-bold text-zinc-100 mb-1" data-tr="Türkiye" data-en="Turkey">Türkiye</div><div class="text-xs text-[#3b82f6] font-semibold mb-2" data-tr="Ana Pazar — Aktif" data-en="Main Market — Active">Ana Pazar — Aktif</div><p class="text-xs text-zinc-500 leading-relaxed" data-tr="Gıda, ilaç, lojistik, balıkçılık ve tarım sektörlerine tam hizmet." data-en="Full service for food, pharma, logistics, fisheries and agriculture.">Gıda, ilaç, lojistik, balıkçılık ve tarım sektörlerine tam hizmet.</p></div>
+      <div class="card card-hover p-6"><div class="text-2xl mb-3">🌍</div><div class="font-bold text-zinc-300 mb-1" data-tr="Orta Doğu" data-en="Middle East">Orta Doğu</div><div class="text-xs text-zinc-500 font-semibold mb-2" data-tr="Büyüme Hedefi" data-en="Growth Target">Büyüme Hedefi</div><p class="text-xs text-zinc-600 leading-relaxed" data-tr="Soğuk zincir altyapısına yoğun yatırım yapan bölge pazarlarına erişim." data-en="Access to regional markets investing heavily in cold chain infrastructure.">Soğuk zincir altyapısına yoğun yatırım yapan bölge pazarlarına erişim.</p></div>
+      <div class="card card-hover p-6"><div class="text-2xl mb-3">🌍</div><div class="font-bold text-zinc-300 mb-1" data-tr="Afrika" data-en="Africa">Afrika</div><div class="text-xs text-zinc-500 font-semibold mb-2" data-tr="Büyüme Hedefi" data-en="Growth Target">Büyüme Hedefi</div><p class="text-xs text-zinc-600 leading-relaxed" data-tr="Mobil konteyner çözümleriyle altyapısı kısıtlı bölgelere ulaşma fırsatı." data-en="Opportunity to reach infrastructure-limited regions with mobile container solutions.">Mobil konteyner çözümleriyle altyapısı kısıtlı bölgelere ulaşma fırsatı.</p></div>
+      <div class="card card-hover p-6"><div class="text-2xl mb-3">🌏</div><div class="font-bold text-zinc-300 mb-1" data-tr="Orta Asya" data-en="Central Asia">Orta Asya</div><div class="text-xs text-zinc-500 font-semibold mb-2" data-tr="Büyüme Hedefi" data-en="Growth Target">Büyüme Hedefi</div><p class="text-xs text-zinc-600 leading-relaxed" data-tr="Tarım ve gıda ihracat soğuk zinciri için güçlü talep potansiyeli." data-en="Strong demand potential for agricultural and food export cold chain.">Tarım ve gıda ihracat soğuk zinciri için güçlü talep potansiyeli.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band py-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto text-center fade-up">
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100 mb-4" data-tr="Birlikte Çalışmaya Hazır mısınız?" data-en="Ready to Work Together?">Birlikte Çalışmaya Hazır mısınız?</h2>
+    <p class="text-zinc-400 text-sm mb-8 max-w-lg mx-auto" data-tr="Projenizi anlatın, NexFrigo mühendisleri size özel çözüm tasarlasın." data-en="Tell us your project, let NexFrigo engineers design a tailored solution.">Projenizi anlatın, NexFrigo mühendisleri size özel çözüm tasarlasın.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl transition text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span data-tr="WhatsApp ile Yazın" data-en="Message on WhatsApp">WhatsApp ile Yazın</span></a>
+      <a href="tel:+905383627763" class="flex items-center gap-2 border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-semibold px-6 py-3 rounded-xl transition text-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="tabular">+90 538 362 77 63</span></a>
+      <a href="iletisim.html" class="flex items-center gap-2 border border-zinc-700 hover:border-zinc-500 text-zinc-300 font-semibold px-6 py-3 rounded-xl transition text-sm" data-tr="Form ile İletişim" data-en="Contact via Form">Form ile İletişim</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-14 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div><a href="index.html" class="flex items-center gap-2.5 mb-4"><img src="nexfrigo-logo.png" alt="NexFrigo" class="h-9 w-auto object-contain"><div class="leading-tight"><div class="font-extrabold text-lg tracking-tight"><span class="text-[#3b82f6]">NEX</span><span class="text-zinc-100">FRIGO</span></div><div class="text-[9px] uppercase tracking-[0.2em] text-zinc-600">Industrial Cold Systems</div></div></a><p class="text-xs text-zinc-500 leading-relaxed mb-3" data-tr="Türkiye'nin soğuk zincir mühendislik firması." data-en="Turkey's cold chain engineering company.">Türkiye'nin soğuk zincir mühendislik firması.</p><div class="text-xs text-zinc-600">Başakşehir, İkitelli OSB, İstanbul</div></div>
+      <div><div class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4" data-tr="Hizmetler" data-en="Services">Hizmetler</div><ul class="space-y-2.5"><li><a href="hizmetler.html" class="footer-link" data-tr="Soğuk Oda Kurulumu" data-en="Cold Room Installation">Soğuk Oda Kurulumu</a></li><li><a href="hizmetler.html" class="footer-link" data-tr="Mobil Soğutma Konteyneri" data-en="Mobile Cooling Container">Mobil Soğutma Konteyneri</a></li><li><a href="hizmetler.html" class="footer-link" data-tr="Blast Freezer" data-en="Blast Freezer">Blast Freezer</a></li><li><a href="hizmetler.html" class="footer-link" data-tr="IoT Uzaktan İzleme" data-en="IoT Remote Monitoring">IoT Uzaktan İzleme</a></li></ul></div>
+      <div><div class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4" data-tr="Kurumsal" data-en="Corporate">Kurumsal</div><ul class="space-y-2.5"><li><a href="hakkimizda.html" class="footer-link" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li><li><a href="cozumler.html" class="footer-link" data-tr="Çözümler" data-en="Solutions">Çözümler</a></li><li><a href="projeler.html" class="footer-link" data-tr="Projeler" data-en="Projects">Projeler</a></li><li><a href="iletisim.html" class="footer-link" data-tr="İletişim" data-en="Contact">İletişim</a></li></ul></div>
+      <div><div class="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-4" data-tr="İletişim" data-en="Contact">İletişim</div><ul class="space-y-3"><li><a href="tel:+905383627763" class="footer-link flex items-center gap-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="tabular">+90 538 362 77 63</span></a></li><li><a href="mailto:info@nexfrigo.com" class="footer-link flex items-center gap-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@nexfrigo.com</a></li><li><a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="footer-link flex items-center gap-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a></li></ul></div>
+    </div>
+    <div class="border-t border-zinc-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div class="text-xs text-zinc-600" data-tr="© 2025 NexFrigo. Tüm hakları saklıdır." data-en="© 2025 NexFrigo. All rights reserved.">© 2025 NexFrigo. Tüm hakları saklıdır.</div>
+      <div class="text-xs text-zinc-600" data-tr="Üretici Garantisi + NexFrigo Servis Güvencesi" data-en="Manufacturer's Warranty + NexFrigo Service Assurance">Üretici Garantisi + NexFrigo Servis Güvencesi</div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/905383627763?text=Merhaba%2C%20soğuk%20zincir%20projesi%20için%20bilgi%20almak%20istiyorum." target="_blank" class="wa-btn" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Yukarı çık"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+<script>
+let lang=localStorage.getItem('nf_lang')||'tr';
+function updateLang(){document.querySelectorAll('[data-tr]').forEach(el=>{const v=el.getAttribute(lang==='en'?'data-en':'data-tr');if(v)el.textContent=v});['langBtn','langBtnMob'].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent=lang==='tr'?'EN':'TR'});document.documentElement.lang=lang}
+function toggleLang(){lang=lang==='tr'?'en':'tr';localStorage.setItem('nf_lang',lang);updateLang()}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+window.addEventListener('scroll',()=>{document.getElementById('scrollTop').classList.toggle('visible',window.scrollY>400)});
+const fadeObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.08});
+document.querySelectorAll('.fade-up').forEach(el=>fadeObs.observe(el));
+
+/* MARQUEE — sürüklenebilir, sabit hızlı, sonsuz */
+(function(){
+  const wrapper=document.getElementById('marqueeWrapper');
+  const track=document.getElementById('marqueeTrack');
+  const orig=track.innerHTML;
+  track.innerHTML=orig+orig+orig;
+
+  const SPEED=0.5;
+  let pos=0,dragging=false,dragStartX=0,posAtDrag=0;
+  let touchStartX=0,posAtTouch=0;
+
+  function getSetW(){return track.scrollWidth/3}
+
+  function loop(){
+    if(!dragging){
+      pos+=SPEED;
+      const w=getSetW();
+      if(pos>=w)pos-=w;
+      track.style.transform='translateX('+(-pos)+'px)';
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  wrapper.addEventListener('mousedown',e=>{dragging=true;dragStartX=e.clientX;posAtDrag=pos;wrapper.classList.add('dragging');e.preventDefault()});
+  window.addEventListener('mousemove',e=>{if(!dragging)return;const w=getSetW();let n=posAtDrag+(dragStartX-e.clientX);pos=((n%w)+w)%w;track.style.transform='translateX('+(-pos)+'px)'});
+  window.addEventListener('mouseup',()=>{dragging=false;wrapper.classList.remove('dragging')});
+
+  wrapper.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;posAtTouch=pos;dragging=true},{passive:true});
+  wrapper.addEventListener('touchmove',e=>{if(!dragging)return;const w=getSetW();let n=posAtTouch+(touchStartX-e.touches[0].clientX);pos=((n%w)+w)%w;track.style.transform='translateX('+(-pos)+'px)'},{passive:true});
+  wrapper.addEventListener('touchend',()=>{dragging=false});
+})();
+
+window.addEventListener('DOMContentLoaded',updateLang);
+</script>
+</body>
+</html>
